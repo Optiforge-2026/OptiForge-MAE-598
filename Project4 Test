@@ -1,0 +1,42 @@
+your-repo/
+├── _config.yml
+├── _layouts/default.html
+├── index.md                  ← your report
+└── assets/results.json       ← written by your solver
+
+title: "Team X: Heat Sink Optimization"
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | default: site.title }}</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head><body>{{ content }}</body></html>
+
+---
+layout: default
+title: Heat sink report
+---
+
+# Heat sink optimization
+
+The peak chip temperature is $T_{\max} \le 85\,^\circ\mathrm{C}$.
+
+<div id="viewer" style="height:480px"></div>
+<script type="module">
+  import * as THREE from "three";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  const data = await (await fetch("assets/results.json")).json();
+  // ... build the scene from data ...
+</script>
