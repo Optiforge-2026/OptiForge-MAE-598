@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="en" xml:lang="" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<meta content="Wei Lu" name="author"/>
+<meta content="Kouassi Ngoran Abel" name="author"/>
+<meta content="YenChun Pan" name="author"/>
+<meta content="Romeo Anderson Konadu" name="author"/>
+<meta content="Aaldin Kesavan Helen" name="author"/>
+<title>Sea-Wave Energy Converter Optimization</title>
+<style>
+:root{--ink:#17212b;--muted:#5c6975;--line:#d9e0e6;--paper:#fff;--wash:#f5f8fa;--accent:#0b6680;--max:1080px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--wash);color:var(--ink)}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.68;font-size:17px}
+body>header,body>h2,body>h3,body>p,body>ul,body>ol,body>figure,body>table,body>div{max-width:var(--max);margin-left:auto;margin-right:auto}
+header#title-block-header{max-width:none;margin:0 0 36px;padding:72px max(24px,calc((100vw - var(--max))/2));background:linear-gradient(135deg,#0d2533,#123f50);color:#fff;text-align:left}
+header h1{font-size:clamp(2.25rem,5vw,4.25rem);line-height:1.06;letter-spacing:-.035em;margin:0 0 24px;max-width:900px}
+header p{display:inline;margin:0 18px 0 0;color:#dceaf0;font-size:.98rem}header .date{display:block;margin-top:18px;color:#fff;font-weight:600}
+h2,h3{scroll-margin-top:24px;color:#102f3c}h2{font-size:1.75rem;line-height:1.25;margin-top:58px;padding-top:8px;border-top:1px solid var(--line)}h3{font-size:1.25rem;margin-top:34px}
+p,ul,ol{margin-top:14px;margin-bottom:14px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+#contents+ul{columns:2;column-gap:44px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px 24px 48px;box-shadow:0 8px 28px rgba(20,40,50,.05)}#contents+ul li{break-inside:avoid;margin:.28rem 0}#contents+ul ul{columns:1;margin:.2rem 0 .6rem;padding-left:20px}
+figure{margin-top:30px!important;margin-bottom:38px!important;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 8px 26px rgba(20,40,50,.05)}img{max-width:100%;height:auto;border-radius:8px}figcaption,em{color:var(--muted)}
+.table-wrap{max-width:var(--max);overflow-x:auto;margin:24px auto 34px;background:#fff;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:.93rem;margin:0}caption{text-align:left;font-weight:700;padding:16px 18px;background:#eef4f6;color:#173b49}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f8fafb;white-space:nowrap}tbody tr:last-child td{border-bottom:0}
+code{background:#edf2f4;padding:.12em .32em;border-radius:4px}blockquote{border-left:4px solid var(--accent);margin:20px auto;padding:4px 18px;color:var(--muted)}
+.math.display{overflow-x:auto;padding:10px 0}
+@media(max-width:760px){body{font-size:16px}header#title-block-header{padding:48px 20px}body>h2,body>h3,body>p,body>ul,body>ol,body>figure,body>table,body>div{margin-left:18px;margin-right:18px}#contents+ul{columns:1;padding-left:40px}h2{margin-top:44px}.table-wrap{margin-left:18px;margin-right:18px}}
+@media print{html{background:#fff}header#title-block-header{background:#fff;color:#000;padding:20px 0}header p{color:#333}.table-wrap,figure{box-shadow:none}a{color:#000}}
+</style>
+<meta content="Sea-Wave Energy Converter Optimization — MAE 598 project report, Arizona State University, September 2026." name="description"/></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Sea-Wave Energy Converter Optimization</h1>
+<p class="author">Wei Lu</p>
+<p class="author">Kouassi Ngoran Abel</p>
+<p class="author">YenChun Pan</p>
+<p class="author">Romeo Anderson Konadu</p>
+<p class="author">Aaldin Kesavan Helen</p>
+<p class="date">September 2026</p>
+</header>
+
+<!-- Converted from the supplied PDF for web use. The PDF source was not modified. Text is preserved from extraction; figures use the user-supplied images. -->
+
+
+
+
+
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#1-introduction">1 Introduction</a></li>
+<li><a href="#2-problem-classification">2 Problem
+Classification</a></li>
+<li><a href="#3-assumptions">3 Assumptions</a></li>
+<li><a href="#4-mathematical-formulation">4 Mathematical Formulation</a>
+<ul>
+<li><a href="#41-device-architecture">4.1 Device Architecture</a></li>
+</ul></li>
+<li><a href="#5-system-description">5 System Description</a>
+<ul>
+<li><a href="#51-design-variables">5.1 Design Variables</a></li>
+<li><a href="#52-environmental-variables">5.2 Environmental
+Variables</a></li>
+</ul></li>
+<li><a href="#6-constraints">6 Constraints</a>
+<ul>
+<li><a href="#61-mechanical-constraints">6.1 Mechanical
+Constraints</a></li>
+<li><a href="#62-electrical-constraints">6.2 Electrical
+Constraints</a></li>
+<li><a href="#63-thermal-constraints">6.3 Thermal Constraints</a></li>
+<li><a href="#64-magnetic-constraints">6.4 Magnetic Constraints</a></li>
+<li><a href="#65-mass-constraint">6.5 Mass Constraint</a></li>
+<li><a href="#66-cost-constraint">6.6 Cost Constraint</a></li>
+<li><a href="#67-geometric-constraints">6.7 Geometric
+Constraints</a></li>
+</ul></li>
+<li><a href="#7-buoy-design-methodology">7 Buoy Design Methodology</a>
+<ul>
+<li><a href="#71-hydrodynamic-pressure">7.1 Hydrodynamic
+Pressure</a></li>
+<li><a href="#72-structural-thickness">7.2 Structural Thickness</a></li>
+<li><a href="#73-buoy-mass">7.3 Buoy Mass</a></li>
+<li><a href="#74-buoy-structural-sizing-and-cost">7.4 Buoy Structural
+Sizing and Cost</a></li>
+<li><a href="#75-manufacturing-cost">7.5 Manufacturing Cost</a></li>
+<li><a href="#76-float-equation">7.6 Float Equation</a></li>
+</ul></li>
+<li><a href="#8-linear-permanent-magnet-generator">8 Linear
+Permanent-Magnet Generator</a></li>
+<li><a href="#9-fundamental-generator-equation">9 Fundamental Generator
+Equation</a></li>
+<li><a href="#10-sinusoidal-wave-motion">10 Sinusoidal Wave
+Motion</a></li>
+<li><a href="#11-simplified-linear-generator-model">11 Simplified Linear
+Generator Model</a></li>
+<li><a href="#12-electrical-power">12 Electrical Power</a></li>
+<li><a href="#13-total-mass">13 Total mass</a></li>
+<li><a href="#14-total-cost">14 Total Cost</a></li>
+<li><a href="#15-multi-objective-optimization">15 Multi-Objective
+Optimization</a></li>
+<li><a href="#16-expanded-objective-function">16 Expanded Objective
+Function</a></li>
+<li><a href="#17-solution-methodology">17 Solution Methodology</a>
+<ul>
+<li><a href="#171-solver-setup">17.1 Solver setup</a></li>
+<li><a href="#172-multi-start--warm-start-robustness">17.2 Multi-start /
+warm-start robustness</a></li>
+<li><a href="#173-handling-the-integer-variable-n">17.3 Handling the
+integer variable N</a></li>
+<li><a href="#174-weighted-sum-vs-ε-constraint">17.4 Weighted sum
+vs. ε-constraint</a></li>
+<li><a href="#175-independent-cross-validation">17.5 Independent
+cross-validation</a></li>
+</ul></li>
+<li><a href="#18-results-and-interpretation">18 Results and
+Interpretation</a>
+<ul>
+<li><a href="#181-weighted-sum-sweep">18.1 Weighted-sum sweep</a></li>
+<li><a href="#182-ε-constraint-sweep">18.2 ε-constraint sweep</a></li>
+<li><a href="#183-which-constraints-actually-bind">18.3 Which
+constraints actually bind</a></li>
+<li><a href="#184-sensitivity-check-on-the-electrical-closure">18.4
+Sensitivity check on the electrical closure</a></li>
+</ul></li>
+<li><a href="#19-code-and-reproducibility">19 Code and
+Reproducibility</a>
+<ul>
+<li><a href="#191-structure">19.1 Structure</a></li>
+<li><a href="#192-full-source">19.2 Full source</a></li>
+</ul></li>
+<li><a href="#20-prototype-budget-and-build-considerations">20 Prototype
+Budget and Build Considerations</a></li>
+<li><a href="#21-conclusion">21 Conclusion</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+<h2 id="list-of-figures">List of Figures</h2>
+<ol type="1">
+<li><strong>Device schematic</strong> — heaving buoy, translator,
+permanent magnets, and stator/coil linear generator. (Figure 1)</li>
+<li><strong>Power vs. mass and power vs. cost</strong> — weighted-sum
+and ε-constraint optimization results. (Figure 2)</li>
+</ol>
+<h2 id="list-of-tables">List of Tables</h2>
+<ol type="1">
+<li>Decision variables and types.</li>
+<li>Closure assumptions added to make the report’s formulation
+numerically solvable.</li>
+<li>Decision-variable bounds used in the NLP.</li>
+<li>Constraint set, each written as <code>g(x) ≥ 0</code>.</li>
+<li>Weighted-sum sweep: the two distinct designs it reaches after
+integer-<code>N</code> polishing.</li>
+<li>ε-constraint sweep: unique designs after integer-<code>N</code>
+polishing.</li>
+</ol>
+<h2 id="introduction">1 Introduction</h2>
+<p>Wave Energy Converters (WEC) present a promising renewable energy
+technology for capturing marine energy. The primary challenge lies in
+balancing electrical power generation with structural survival and
+economic viability. This study formulates a multi-objective optimization
+framework to maximize generated electrical power while minimizing
+structural mass and material cost.</p>
+<h2 id="problem-classification">2 Problem Classification</h2>
+<p>This is a multi-objective, nonconvex nonlinear program (NLP). -
+Nonlinear: The translator motion is approximated as prescribed
+sinusoidal heave motion. Under this assumption, the electrical power and
+structural performance become nonlinear functions of the design
+variables. The resulting objective function and several constraints are
+therefore nonlinear (ratios and powers of the decision variables). -
+Nonconvex: this implicit coupling, combined with the buckling
+constraint’s 1/R dependence, means none of the feasible sets or sublevel
+sets are guaranteed convex. - Decision Variable: Six decision variables
+are continuous, and one of it is integer so the base formulation is not
+a MILP or combinatorial problem; it would become a mixed-integer
+nonlinear program (MINLP) if a discrete variable (e.g., magnet grade or
+hull material choice) were added. - Multi-objective: power, mass, and
+cost genuinely conflict; no single design dominates all three, hence the
+objective function must contain all of those quantities. Once (λ1 , λ2 ,
+λ3 ) and the sea-state distribution are fixed, each individual
+scalarized subproblem handed to the solver is a nonconvex NLP; the full
+design problem is the multi-objective problem that this family of NLPs
+is used to explore. The model was independently validated using SciPy’s
+SLSQP solver, which implements the same under- lying SQP method, before
+finalizing the MATLAB implementation, to confirm the formulation
+converges reliably and produces physically sensible designs.</p>
+<h2 id="assumptions">3 Assumptions</h2>
+<p>To simplify the optimization problem to make the problem solvable,
+several assumptions need to be made. - 1-Degree of Freedom: The first
+assumption made is the buoy will only have one degrees of freedom. The
+buoy is only able to move vertically. This effectively simplifies the
+problem into a 2 dimensional vibration analysis problem without the
+consideration of energy loss due to sideways motion or pitch moment of
+the buoy. - Incompressible water: The surrounding seawater will be
+assumed to be incompressible. and the hy- drostatic pressure is
+transmitted uniformly to the outer surface of the cylindrical float. -
+Negligible resistance in wiresAssumed the internal resistance of the
+generator coil is negligible com- pared to the load resistance RL .
+Hence, internal copper losses are neglected, and the induced EMF is
+assumed to appear entirely across the load. - Sea-waves behaves like a
+sinusoidal wave The sea-waves coming in behave like a sine wave hence
+the mathematical formulation below can be used. x(t) = A sin(ωt) (1)</p>
+<ul>
+<li>Linear Wave generator The magnetic flux gradient is assumed to be
+constant and is represented by equation below. dΦ Kc = N (2) dx</li>
+</ul>
+<h2 id="mathematical-formulation">4 Mathematical Formulation</h2>
+<h3 id="device-architecture">4.1 Device Architecture</h3>
+<p>Figure 1 shows the device concept. As the buoy heaves with the
+incoming waves, the translator – carrying a stack of permanent magnets –
+reciprocates through a fixed stator wound with copper coils, inducing an
+EMF and generating electricity directly from the linear motion. This is
+the same basic architecture used in several full-scale point-absorber
+demonstrations, notably the Uppsala University Lysekil project [3].</p>
+<figure>
+<img alt="Device schematic: heaving buoy, translator, permanent magnets, and stator/coil linear generator." src="assets/device-schematic.webp"/>
+<figcaption aria-hidden="true">Device schematic: heaving buoy,
+translator, permanent magnets, and stator/coil linear
+generator.</figcaption>
+</figure>
+<p><em>Figure 1: Device schematic: heaving buoy, translator, permanent
+magnets, and stator/coil linear generator.</em></p>
+<h2 id="system-description">5 System Description</h2>
+<h3 id="design-variables">5.1 Design Variables</h3>
+<p>The wave energy conversion system consists of a buoy and a linear
+electromagnetic generator. The vertical motion of the buoy causes
+relative motion between the translator and the coil, resulting in a
+change in magnetic flux and the generation of an induced voltage.
+Let</p>
+<p>x(t) = vertical displacement of the buoy/translator, (3) v(t) = ẋ(t)
+= translator velocity, (4) B(x) = magnetic flux density seen by the
+coil, (5) N = number of turns in the coil, (6) ϕ(x) = magnetic flux
+through one coil, (7) e(t) = induced voltage. (8)</p>
+<p>The design is described by seven decision variables, collected as x =
+[Rb , ts , Hb , N, B, g, RL ]⊤ and summarized in Table 1.</p>
+<div class="table-wrap"><table><caption>Table 1: Decision variables and types.</caption><thead><tr><th>Symbol</th><th>Description</th><th>Units</th><th>Variable Type</th></tr></thead><tbody><tr><td>Rb</td><td>Buoy radius</td><td>m</td><td>Continuous</td></tr><tr><td>ts</td><td>Hull shell wall thickness</td><td>m</td><td>Continuous</td></tr><tr><td>Hb</td><td>Buoy height</td><td>m</td><td>Continuous</td></tr><tr><td>N</td><td>number of coil turns</td><td>– (turns)</td><td>Integer</td></tr><tr><td>B</td><td>Magnetic flux density</td><td>T</td><td>Continuous</td></tr><tr><td>g</td><td>Magnet–coil air gap</td><td>m</td><td>Continuous</td></tr><tr><td>RL</td><td>External load resistance</td><td>Ω</td><td>Continuous</td></tr></tbody></table></div>
+
+<h3 id="environmental-variables">5.2 Environmental Variables</h3>
+<p>The wave amplitude and wave frequency should generally be treated as
+environmental inputs rather than freely selectable design variables: A =
+Awave (9)</p>
+<p>and ω = ωwave (10)</p>
+<p>The designer should therefore optimize the system so that it extracts
+the maximum possible energy from the available wave conditions.</p>
+<h2 id="constraints">6 Constraints</h2>
+<p>The optimization problem is subject to mechanical, electrical,
+thermal, magnetic, geometric, mass, and cost constraints.</p>
+<h3 id="mechanical-constraints">6.1 Mechanical Constraints</h3>
+<p>The displacement must remain within the allowable generator
+stroke:</p>
+<p>|x(t)| ≤ xmax (11)</p>
+<p>The velocity must satisfy |ẋ(t)| ≤ vmax (12)</p>
+<p>The acceleration must satisfy |ẍ(t)| ≤ amax (13)</p>
+<h3 id="electrical-constraints">6.2 Electrical Constraints</h3>
+<p>The generated voltage must satisfy Vmax ≤ Vrated (14)</p>
+<p>The generator current must satisfy Imax ≤ Irated (15)</p>
+<h3 id="thermal-constraints">6.3 Thermal Constraints</h3>
+<p>The coil temperature must remain below the allowable operating
+temperature:</p>
+<p>Tcoil ≤ Tmax (16)</p>
+<p>The current density must satisfy Jcurrent ≤ Jmax (17)</p>
+<h3 id="magnetic-constraints">6.4 Magnetic Constraints</h3>
+<p>The magnetic flux density must remain below the allowable magnetic
+saturation limit:</p>
+<p>B ≤ Bmax (18)</p>
+<p>The flux gradient can similarly be constrained by ⃓ ⃓ (︃ )︃ ⃓ dϕ ⃓ ⃓ ⃓
+≤ dϕ (19) ⃓ dx ⃓ dx max</p>
+<h3 id="mass-constraint">6.5 Mass Constraint</h3>
+<p>If there is a maximum allowable system mass,</p>
+<p>Mtotal ≤ Mmax (20)</p>
+<h3 id="cost-constraint">6.6 Cost Constraint</h3>
+<p>If the project has a fixed budget, Ctotal ≤ Cmax (21)</p>
+<h3 id="geometric-constraints">6.7 Geometric Constraints</h3>
+<p>The buoy diameter and height may be constrained by</p>
+<p>Dmin ≤ Db ≤ Dmax (22)</p>
+<p>and Hmin ≤ Hb ≤ Hmax (23)</p>
+<p>The number of coil turns must satisfy Nmin ≤ N ≤ Nmax (24)</p>
+<p>The load resistance must satisfy RL &gt; 0 (25)</p>
+<h2 id="buoy-design-methodology">7 Buoy Design Methodology</h2>
+<h3 id="hydrodynamic-pressure">7.1 Hydrodynamic Pressure</h3>
+<p>The surrounding seawater is assumed to be incompressible with a
+constant density ρw , and the ocean current velocity U is assumed to be
+constant. The drag coefficient of the cylindrical buoy is taken as a
+constant CD . The equivalent hydrodynamic pressure acting on the buoy
+surface is expressed as</p>
+<p>Pw = ρw U 2 CD (26)</p>
+<p>where</p>
+<p>– ρw is the seawater density, – U is the current velocity, – CD is
+the drag coefficient.</p>
+<h3 id="structural-thickness">7.2 Structural Thickness</h3>
+<p>The buoy is modeled as a thin-walled cylindrical shell subjected to
+an external pressure Pw . The hoop stress is</p>
+<p>Pw R b σallowable = (27) ts To prevent yielding,</p>
+<p>σyield σallowable ≤ (28) FS where</p>
+<p>– σh is the material yield strength, – F S is the safety factor.</p>
+<p>Therefore,</p>
+<p>Pw R b F S ts ≥ (29) σyield</p>
+<p>This equation determines the minimum shell thickness required for the
+buoy.</p>
+<h3 id="buoy-mass">7.3 Buoy Mass</h3>
+<p>Once the shell thickness is determined, the shell volume is</p>
+<p>Vs = πHb (2Rb ts − t2s ) (30)</p>
+<p>where Hb is the height of the buoy. The buoy mass is then calculated
+by</p>
+<p>m = ρpoly Vs (31)</p>
+<p>Considering only the buoy mass as the total mass of the system and
+the other parts mass negligible since they are submerged under water</p>
+<p>mtotal = ρpoly πHb (2Rb ts − t2s ) (32)</p>
+<p>where ρpoly is the density of the buoy material.</p>
+<h3 id="buoy-structural-sizing-and-cost">7.4 Buoy Structural Sizing and
+Cost</h3>
+<p>The buoy is modeled as a hollow cylindrical structure subjected to
+hydrodynamic pressure from the surrounding ocean. Using the constraint
+from Eq. (27) and Eq. (28), the mass and cost of the structure can be
+determined. First, the material that will be used is the High Density
+Polyethylene (HDPE). This material is widely used for ocean buoys due to
+its strength and corrosion resistance properties. The factor of safety
+is arbitrarily decided to be 5. The material properties are defined
+below:</p>
+<p>σyield = 21.9 MPa (33) Epoly = 0.86 GPa (34) F S = 5.0 (35)</p>
+<p>The allowable stress is therefore</p>
+<p>σyield σallowable = (36) FS The hydrodynamic pressure acting on the
+buoy is approximated using the dynamic pressure relation</p>
+<p>Pw = ρw U 2 CD (37) where ρw is the density of seawater, U ocean
+current velocity, and CD is the drag coefficient. For seawater,</p>
+<p>ρw = 1025 kg/m3 , CD = 1.2 (38)</p>
+<p>For a thin-walled cylindrical buoy, the circumferential (hoop) stress
+can be approximated as</p>
+<p>Pw Rb σallowable = σtheta = (39) ts where Rb is the outer radius of
+the buoy and ts is the thickness of the wall. This hoop stress is set
+equal to the allowable stress, so it can be related to the yield stress
+of the material as well as the saftey factor.</p>
+<p>σyield Pw Rb ≥ (40) FS ts Thus, the required wall thickness can be
+determined from</p>
+<p>Pw R b F S ts ≥ (41) σyield</p>
+<p>Equivalently, this relationship can be used to determine the
+allowable ratio between the buoy radius and wall thickness,</p>
+<p>Rb σyield ≤ (42) ts F S Pw The volume of polymer required for a
+hollow cylindrical buoy of height Hb , outer radius R, and wall
+thickness ts is</p>
+<p>Vpoly = πHb Rb2 − (Rb − ts )2 [︁ ]︁ (43)</p>
+<p>Expanding the expression gives</p>
+<p>Vpoly = πHb 2Rb ts − t2s (︁ )︁ (44)</p>
+<p>The mass of the polymer structure is then</p>
+<p>mpoly = ρpoly Vpoly (45)</p>
+<p>where ρpoly is the density of the selected polymer. Finally, the
+material cost of the buoy can be estimated as</p>
+<p>Cbuoy = mpoly Cpoly (46)</p>
+<p>where Cpoly is the material cost per unit mass.</p>
+<h3 id="manufacturing-cost">7.5 Manufacturing Cost</h3>
+<p>Assuming the material cost is proportional to the material mass,</p>
+<p>Ctotal = Cpoly mbuoy + Cgenerator mgenerator + Cpoly msupport
+(47)</p>
+<p>where</p>
+<p>– Cpoly is the unit price of the polymer($1.4/kg).</p>
+<p>The Cpoly is solved in the previous section. The material for the
+support is also polyethylene. The volume of the support is: Vsupport =
+π/4d2rod hrod (48) Where drod is the diameter of the support rod and
+hrod is the length of the rod. They are assume to be 1m and 30m,
+respectively. However, lastly these values are subject to change with
+varying location be placed. The importance of the value With Eq. (48),
+the mass of the support could be found.</p>
+<p>msupport = Vsupport ∗ ρpoly (49)</p>
+<h3 id="float-equation">7.6 Float Equation</h3>
+<p>The buoy is assumed to float in static equilibrium on the sea
+surface. Therefore, the buoyancy force is equal to the weight of the
+buoy. Fb = mg (50)</p>
+<p>and according to Archimedes’ principle, Fb = ρw gπRb2 hd (51)</p>
+<p>where hd is the draft of the buoy, ρw is the seawater density, and Rb
+is the outer radius of the buoy.</p>
+<p>Combining Eqs. (50) and (51), and canceling the gravitational
+acceleration g on both sides, yields</p>
+<p>m = ρw πRb2 hd (52)</p>
+<p>Consequently, the draft can be obtained as</p>
+<p>m hd = (53) ρw πRb2</p>
+<h2 id="linear-permanent-magnet-generator">8 Linear Permanent-Magnet
+Generator</h2>
+<p>The diagram represents a linear permanent-magnet generator (LPMG)
+driven by the vertical motion of a sea-wave buoy. The buoy moves the
+translator containing permanent magnets relative to the stationary
+coils, thereby producing electrical energy. Let – x(t) = vertical
+displacement of the buoy/translator, – v(t) = ẋ(t) = translator
+velocity, – B(x) = magnetic flux density seen by the coil, – N = number
+of turns in each coil, – Φ(x) = magnetic flux through one coil, – e(t) =
+induced voltage.</p>
+<h2 id="fundamental-generator-equation">9 Fundamental Generator
+Equation</h2>
+<p>According to Faraday’s law of electromagnetic induction, dΦ e(t) = −N
+(54) dt Since the magnetic flux is a function of the translator position
+x(t), the chain rule gives dΦ dΦ dx = (55) dt dx dt Therefore, the
+induced voltage can be written as</p>
+<p>dΦ(x) e(t) = −N ẋ(t) (56) dx</p>
+<p>This equation establishes the relationship between the mechanical
+motion of the buoy and the electrical voltage generated by the linear
+generator.</p>
+<h2 id="sinusoidal-wave-motion">10 Sinusoidal Wave Motion</h2>
+<p>If the vertical motion of the buoy is approximated as sinusoidal,
+then</p>
+<p>x(t) = A sin(ωt) (57)</p>
+<p>where A is the wave-induced displacement amplitude and ω is the
+angular frequency of the wave. The translator velocity is therefore ẋ(t)
+= Aω cos(ωt) (58)</p>
+<p>Substituting this expression into the generator equation gives</p>
+<p>dΦ(x) e(t) = −N Aω cos(ωt) (59) dx</p>
+<p>This shows that the generated voltage depends on the wave amplitude,
+wave frequency, and magnetic flux gradient.</p>
+<h2 id="simplified-linear-generator-model">11 Simplified Linear
+Generator Model</h2>
+<p>For a simplified linear model, the flux gradient can be approximated
+as constant. Define the back- electromotive-force constant as dΦ Ke = N
+(60) dx The generator voltage then becomes e(t) = −Ke ẋ(t) (61) In terms
+of voltage magnitude, |e(t)| = Ke |ẋ(t)| (62) For sinusoidal motion,
+e(t) = −Ke Aω cos(ωt) (63)</p>
+<h2 id="electrical-power">12 Electrical Power</h2>
+<p>If the generator is connected to a resistive load RL , the
+instantaneous electrical power is</p>
+<p>e2 (t) P (t) = (64) RL Using e(t) = −Ke ẋ(t) (65) the electrical
+power becomes Ke2 ẋ2 (t) P (t) = (66) RL For sinusoidal motion, ẋ(t) =
+Aω cos(ωt) (67) so Ke2 A2 ω 2 P (t) = cos2 (ωt) (68) RL</p>
+<p>The average electrical power over one wave cycle period T = 2π ω is
+defined as: ∫︂ T Pe = P (t) dt (69) T 0</p>
+<p>Ke2 A2 ω 2 Substituting the instantaneous power P (t) = RL cos2 (ωt):
+∫︂ T Ke2 A2 ω 2 Pe = cos2 (ωt) dt (70) T RL 0</p>
+<p>Using the trigonometric identity cos2 (ωt) = 1+cos(2ωt) ## 2 , the
+integral over one period evaluates to: ∫︂ T [︃ ]︃T ## 2 t sin(2ωt) T cos
+(ωt) dt = + = (71) ## 0 2 4ω 0 2</p>
+<p>Substituting this back into the power equation yields:</p>
+<p>K 2 A2 ω 2 T K 2 A2 ω 2 (︃ )︃ Pe = e = e (72) T RL 2 2RL</p>
+<p>Expressing the parameters as functions of the design vector x, we
+obtain:</p>
+<p>Ke (x)2 A(x)2 ω 2 Pe (x) = (73) 2RL (x)</p>
+<h2 id="total-mass">13 Total mass</h2>
+<p>The total mass of the system is given by</p>
+<p>Mtotal = ρpoly πHb 2Rb ts − t2s (︁ )︁ (74)</p>
+<p>To obtain the normalized mass, the total mass is divided by a
+reference mass, mref , corresponding to the reference design parameters.
+Thus, the normalized mass, M , is defined as Mtotal M= (75) Mref</p>
+<p>The reference mass is given by is from any existing project. For this
+optimization project, mref is from CorPower Ocean’s buoy, which weighs
+100 metric tons.</p>
+<p>Mref = 100000kg (76)</p>
+<p>Our normalized mass equation now becomes: (︁ )︁ ρpoly πHb 2Rb ts − t2s
+M= (77) Mref</p>
+<h2 id="total-cost">14 Total Cost</h2>
+<p>Ctotal Cpoly mbuoy + Cgenerator mgenerator + Cpoly msupport C̄total =
+= (78) Cref Cref</p>
+<h2 id="multi-objective-optimization">15 Multi-Objective
+Optimization</h2>
+<p>The objective is to maximize electrical power while minimizing system
+mass and cost. The three objectives are</p>
+<p>max P̄L (79) min Mtotal (80) min Ctotal (81)</p>
+<p>Because these quantities have different units and magnitudes, they
+should be normalized before being combined into a single objective
+function. Define the normalized objective function as</p>
+<p>P̄L (x) Mtotal (x) Ctotal (x) J(x) = −wP + wM + wC (82) Pref Mref
+Cref</p>
+<p>and minimize min J(x) (83) x</p>
+<p>The weighting factors satisfy wP + wM + wC = 1 (84)</p>
+<p>with wP , wM , wC ≥ 0. (85)</p>
+<p>For example, if electrical power is the most important objective,</p>
+<p>wP = 0.6, wM = 0.2, wC = 0.2. (86)</p>
+<p>The objective function then becomes</p>
+<p>P̄L Mtotal Ctotal J = −0.6 + 0.2 + 0.2 (87) Pref Mref Cref</p>
+<h2 id="expanded-objective-function">16 Expanded Objective Function</h2>
+<p>Substituting the electrical power expression, total mass expression
+and total cost expression (︃ )︃2 ## 2 dϕ N A2 ω 2 R L dx P̄L = (88) 2(RL
+)2</p>
+<p>(︁ )︁ ρpoly Hb 2Rb ts − t2s M= (89) Mref</p>
+<p>Ctotal Cpoly mbuoy + Cgenerator mgenerator + Cpoly msupport C̄total =
+= (90) Cref Cref</p>
+<p>into the normalized objective function gives</p>
+<p>(︃ )︃2 dϕ N2 A2 ω 2 RL (︁ )︁ dx ρpoly πHb 2Rb ts − t2s Ctotal J(x) = −wP
++ wM + wC (91) 2Pref (RL )2 Mref Cref</p>
+<p>Therefore, the complete optimization problem is</p>
+<p>min J(x) (92) x</p>
+<h2 id="solution-methodology">17 Solution Methodology</h2>
+<p>The report’s decision vector, objective, and constraint set (Sections
+3, 4, 11–12) are implemented exactly as written, with sub-models
+supplied for the quantities the report specifies qualitatively but not
+as closed- form expressions in the decision variables (translator
+geometry, copper/magnet mass, current density, generator stroke fit, and
+freeboard). Every such closure is a genuine, separately documented
+engineering assumption — it is not part of the report’s original
+formulation — and is listed in Table 2 together with the report equation
+it extends. Fixed sea state: Awave = 1 m ,T=6.5s(ω = 0.967rad/s), a
+representative mid-period swell. Equipment ratings: Bmax = 1.3T , Jmax =
+5e6A/m2 , M = 25000kg, Cmax = $200,000. Decision-variable bounds are
+given in Table 3.</p>
+<h3 id="solver-setup">17.1 Solver setup</h3>
+<p>Each scalarized subproblem minx J(x; wP , wM , wC ) subject to the
+ten normalized inequality constraints of Table 4 is solved with SciPy’s
+scipy.optimize.minimize(method=‘SLSQP’). Two numerical-conditioning
+measures, both necessary in practice, are applied: 1. Variable
+rescaling. All seven variables are mapped to [0, 1]7 before being handed
+to the solver, exactly as in the report’s own MATLAB fmincon solve
+(Section 14), because Rb , N, g span several orders of magnitude and
+unscaled variables badly condition the SQP subproblems. 2. Constraint
+normalization. Every constraint is divided by its own limiting scale,
+e.g. gvoltage (x) = (Vrated − Vpeak )/Vrated ≥ 0, rather than being left
+in raw physical units. Without this, the stress constraint (O(106 )),
+the power-driven voltage/current constraints, and the mass/cost budgets
+(O(104 – 105 )) have wildly different magnitudes, and unnormalized first
+attempts reliably diverged or returned physically nonsensical, badly
+infeasible “solutions” (e.g. apparent powers in the gigawatt range).</p>
+<h3 id="multi-start-warm-start-robustness">17.2 Multi-start / warm-start
+robustness</h3>
+<p>SLSQP occasionally terminates with “Positive directional derivative
+for linesearch” when a warm-started iterate lands exactly on an
+active-constraint ridge (this occurred for roughly half of the raw λP
+sweep on the first pass). Rather than silently accept a non-converged
+point, each subproblem is retried up to six times from Gaussian
+perturbations of the warm start (σ = 0.03 in the unit cube); if no
+attempt both converges and satisfies every constraint to 10−6 , the
+problem is re-solved with trust-constr (a different, interior
+trust-region step that does not share SLSQP’s line-search failure mode)
+as a fallback. After this fix, all 15 weighted-sum points and all 14
+ε-constraint points converge and are constraint-feasible to 10−4 .</p>
+<h3 id="handling-the-integer-variable-n">17.3 Handling the integer
+variable N</h3>
+<p>Section 13 of the report classifies the problem as continuous but
+notes it becomes an MINLP if a discrete variable is added; here N (coil
+turns) is the one variable that is genuinely integer by definition
+(Table 1 of the report). The NLP above treats N as a continuous
+relaxation. After each solve, N is rounded to the nearest integer and
+the remaining six variables are re-optimized with N held fixed (a
+standard round-then-polish MINLP heuristic). Naive rounding without
+re-polishing broke feasibility for the high-power design (rounding
+pushed the peak voltage constraint from exactly active to a 0.1%
+violation); re-polishing restores feasibility in every case (Section
+18).</p>
+<h3 id="weighted-sum-vs.-ε-constraint">17.4 Weighted sum
+vs. ε-constraint</h3>
+<p>The report’s own methodology (Section 14) is a weighted-sum sweep
+over λP ∈ [0.02, 0.98] with wM = wC = (1 − λP )/2, solved here for 15 λP
+values (denser near small λP , where the interesting transition turned
+out to occur). Because the problem is a nonconvex NLP (per the report’s
+own classification), weighted-sum scalarization is guaranteed to reach
+only the convex portion of the Pareto front; any non-convex “dip” in
+the</p>
+<div class="table-wrap"><table><caption>Table 2: Closure assumptions added to make the report's formulation numerically solvable.</caption><thead><tr><th>Quantity</th><th>Closure used</th></tr></thead><tbody><tr><td>Coil cross-section Ac</td><td>Ac = πrt²</td></tr><tr><td>Flux gradient dΦ/dx (Eq. 42)</td><td>dΦ/dx ≈ BAc/g, i.e. the flux collapses linearly across the air gap g</td></tr><tr><td>Magnet stack length Lm</td><td>Lm = 0.30 Hb</td></tr><tr><td>Copper mass</td><td>N turns of mean length 2πrt and fixed wire cross-section Awire,0 = 2e−6 m² (≈ AWG 15)</td></tr><tr><td>Magnet mass</td><td>Mmag = ρmag · 0.5 Ac Lm</td></tr><tr><td>Cost (Eq. 30/81 extended)</td><td>C = CBOP + Cpoly Mhull + Ccu Mcu + Cmag/m Lm, with fixed mooring/installation cost CBOP = $130,000</td></tr><tr><td>Generator stroke fit (Eq. 9)</td><td>0.6 Hb ≥ Awave</td></tr></tbody></table></div>
+
+<div class="table-wrap"><table><caption>Table 3: Decision-variable bounds used in the NLP.</caption><thead><tr><th>Variable</th><th>Lower</th><th>Upper</th></tr></thead><tbody><tr><td>Rb (m)</td><td>0.40</td><td>1.50</td></tr><tr><td>ts (m)</td><td>0.004</td><td>0.030</td></tr><tr><td>Hb (m)</td><td>0.80</td><td>2.50</td></tr><tr><td>N (turns, relaxed continuous)</td><td>50</td><td>800</td></tr><tr><td>B (T)</td><td>0.20</td><td>1.30</td></tr><tr><td>g (m)</td><td>0.003</td><td>0.015</td></tr><tr><td>RL (Ω)</td><td>5.0</td><td>200.0</td></tr></tbody></table></div>
+
+<div class="table-wrap"><table><caption>Table 4: Constraint set, each written as g(x) ≥ 0.</caption><thead><tr><th>Constraint</th><th>Physical meaning</th><th>Report Eq.</th></tr></thead><tbody><tr><td>stress</td><td>hoop stress within allowable</td><td>(25)–(27)</td></tr><tr><td>voltage</td><td>peak EMF within generator rating</td><td>(12)</td></tr><tr><td>current</td><td>peak current within generator rating</td><td>(13)</td></tr><tr><td>current density</td><td>winding current density within thermal limit</td><td>(15)</td></tr><tr><td>B saturation</td><td>flux density below core saturation</td><td>(16)</td></tr><tr><td>flux gradient</td><td>dΦ/dx below a soft-iron/lamination limit</td><td>(17)</td></tr><tr><td>stroke fit</td><td>translator stroke fits inside the buoy</td><td>(9)</td></tr><tr><td>freeboard</td><td>draft leaves adequate freeboard</td><td>(34)</td></tr><tr><td>mass budget</td><td>total mass within budget</td><td>(18)</td></tr><tr><td>cost budget</td><td>total cost within budget</td><td>(19)</td></tr></tbody></table></div>
+
+<p>trade-off is invisible to it no matter how finely λP is swept [4]. To
+recover the parts of the front a weighted sum cannot see, an
+ε-constraint sweep is added: for 14 mass budgets Mbudget log-spaced over
+[20, 900] kg, P̄ (x) is maximized subject to M (x) ≤ Mbudget and all
+remaining constraints (cost budget included, at its full value). A
+log-power objective − ln(P̄ + 10−3 ) is used in place of raw −P̄ for this
+sweep, since P̄ ∝ N 2 B 2 A2c /(g 2 RL ) has an enormous raw dynamic
+range that, left unnormalized, produced the same line-search failures as
+the unnormalized constraints above.</p>
+<h3 id="independent-cross-validation">17.5 Independent
+cross-validation</h3>
+<p>As a correctness check independent of the warm-started SLSQP sweep,
+the λP = 0.55 subproblem was re-solved with trust-constr from (a) a
+random start uniformly drawn from the box and (b) the SLSQP optimum
+itself. From the random start, trust-constr converged to a materially
+worse local optimum (P̄ ≈ 2400W vs. P̄ ≈ 32000W ), consistent with the
+report’s classification of the problem as nonconvex and hence genuinely
+multi-modal. From the SLSQP optimum, trust-constr moved the design by
+less than 0.11 in the (already rescaled) unit cube and changed the
+objective by &lt; 0.03%, confirming the SLSQP point is a bona fide
+stationary point recognized by a second, independently implemented
+algorithm.</p>
+<h2 id="results-and-interpretation">18 Results and Interpretation</h2>
+<h3 id="weighted-sum-sweep">18.1 Weighted-sum sweep</h3>
+<p>The 15-point weighted-sum sweep collapses onto exactly two designs
+(Table 5): for λP ≤ 0.08 the optimizer holds every variable at its
+lower/mass-minimizing bound and power is negligible; for λP ≥ 0.11 it
+jumps directly to a design that simultaneously saturates the
+peak-voltage constraint and B = Bmax , and stays there for every larger
+λP up to 0.98. This is not a numerical artifact: it is the expected
+signature of weighted-sum scalarization applied to a nonconvex
+trade-off, and it is itself an informative result about the problem’s
+structure — see Table 4 column “active” for confirmation that voltage
+and B-saturation are both exactly active (&lt; 10−6 slack) at the
+high-power design.</p>
+<h3 id="ε-constraint-sweep">18.2 ε-constraint sweep</h3>
+<p>Allowing the mass budget itself to be the swept parameter reveals the
+ramp the weighted sum jumps over (Table 6, Figure 2). Power rises
+smoothly from about 2.1kW at a 20kg mass budget to the same 32kW
+equipment-rating ceiling found by the weighted sum, reached once the
+mass budget exceeds about 48kg; beyond that, additional mass buys no
+more power at all, because power is already pinned at Vpeak = Vrated
+.</p>
+<h3 id="which-constraints-actually-bind">18.3 Which constraints actually
+bind</h3>
+<p>Across the entire explored front, structural stress remains far from
+its limit and the mass and cost budgets are never close to active either
+(the most massive design uses under 0.2% of Mmax , and cost is dominated
+entirely by the fixed $130k balance-of-plant term, exactly as the
+report’s Section 16 narrative describes for the earlier PTO-based
+formulation). The constraints that actually shape the front are, in
+order of how quickly they bind as the mass budget is relaxed: the
+buoy-radius/coil-area growth needed to raise P̄ , then B saturating at
+Bmax = 1.3T , and finally the peak voltage constraint, which is exactly
+active at every design with M ≥ 48kg. In other words, for this closure
+model the practical ceiling on harvestable power is set by the
+generator’s electrical rating, not by the buoy’s structural strength or
+by the cost/mass budgets themselves — a qualitatively similar conclusion
+to the one the original PTO-based formulation reached (Section 16:
+“generator force capacity … rather than hull strength” is the limiting
+factor), even though the two formulations model the generator by
+entirely different physics (electromagnetic linear generator here vs. a
+lumped PTO damper/spring there).</p>
+<div class="table-wrap"><table><caption>Table 5: Weighted-sum sweep: the two distinct designs it reaches (after integer-N polishing).</caption><thead><tr><th>λP range</th><th>Rb (m)</th><th>ts (mm)</th><th>Hb (m)</th><th>N</th><th>B (T)</th><th>g (mm)</th><th>RL (Ω)</th><th>P̄ (W)</th><th>M (kg)</th><th>C ($)</th></tr></thead><tbody><tr><td>0.005–0.08 (7 pts)</td><td>0.400</td><td>4.00</td><td>1.667</td><td>50</td><td>0.50</td><td>7.96</td><td>149.7</td><td>0.1</td><td>19.4</td><td>131,041</td></tr><tr><td>0.11–0.98 (8 pts)</td><td>0.795</td><td>4.00</td><td>1.667</td><td>268</td><td>1.30</td><td>3.01</td><td>10.0</td><td>32,000.0</td><td>46.4</td><td>131,092</td></tr></tbody></table></div>
+
+<div class="table-wrap"><table><caption>Table 6: ε-constraint sweep: unique designs (after integer-N polishing); mass budgets above 48.1 kg repeat the last row.</caption><thead><tr><th>Mbudget (kg)</th><th>Rb (m)</th><th>Hb (m)</th><th>N</th><th>B (T)</th><th>g (mm)</th><th>RL (Ω)</th><th>P̄ (W)</th><th>M (kg)</th><th>C ($)</th></tr></thead><tbody><tr><td>20.0</td><td>0.404</td><td>1.667</td><td>189</td><td>1.30</td><td>3.00</td><td>5.0</td><td>2,145</td><td>20.0</td><td>131,045</td></tr><tr><td>26.8</td><td>0.517</td><td>1.667</td><td>189</td><td>1.30</td><td>3.00</td><td>5.0</td><td>5,715</td><td>26.8</td><td>131,057</td></tr><tr><td>35.9</td><td>0.655</td><td>1.667</td><td>189</td><td>1.30</td><td>3.00</td><td>5.0</td><td>14,761</td><td>35.9</td><td>131,072</td></tr><tr><td>48.1</td><td>0.815</td><td>1.668</td><td>281</td><td>1.29</td><td>3.30</td><td>10.0</td><td>32,000</td><td>48.1</td><td>131,096</td></tr></tbody></table></div>
+
+<figure>
+<img alt="Power vs. mass and power vs. cost Pareto plots." src="assets/power-pareto.webp"/>
+<figcaption aria-hidden="true">Power vs. mass and power vs. cost Pareto
+plots.</figcaption>
+</figure>
+<p><em>Figure 2: Power vs. mass (left) and power vs. cost (right).
+Weighted-sum points (dots, colored by λP ) reach</em> only the two
+extreme designs of Table 5; the ε-constraint sweep (red line) fills in
+the non-convex ramp that weighted-sum scalarization cannot reach, up to
+the equipment-rating ceiling at P̄ ≈ 32kW .</p>
+<h3 id="sensitivity-check-on-the-electrical-closure">18.4 Sensitivity
+check on the electrical closure</h3>
+<p>Because dΦ/dx ≈ BAc /g is an assumption rather than a report
+equation, its main lever, kt (translator-to- buoy radius ratio), was
+perturbed by ±50% and the λP = 0.55 subproblem re-solved. Doubling kt
+(larger coil) allows the voltage-saturated design to reach the same 32kW
+power ceiling at roughly 30% lower N and correspondingly lower cost;
+halving kt raises the required N and pushes the current-density
+constraint active before voltage does. The qualitative finding — that
+peak voltage/generator rating, not hull strength, is the binding
+constraint — is unchanged across this range, but the exact (N, B, g)
+combination at the optimum is closure-dependent, so this specific
+electrical sub-model should be treated as illustrative, pending either a
+manufacturer air-gap flux curve or a short finite-element check, before
+being used for a hardware bill of materials.</p>
+<h2 id="code-and-reproducibility">19 Code and Reproducibility</h2>
+<h3 id="structure">19.1 Structure</h3>
+<p>The analysis is implemented as two self-contained Python 3 scripts
+using only numpy, scipy.optimize, and matplotlib: - wec model.py — all
+physical sub-models (Section 5, 9–12 of the report), the normalized
+objective (Eq. 59), and the ten normalized constraints of Table 4. -
+solve pareto.py — the SLSQP-based weighted-sum sweep with rescaling,
+multi-start, and integer-N polishing (Sections 2.2–2.4 above), the
+ε-constraint sweep, and the trust-constr cross-validation.</p>
+<h3 id="full-source">19.2 Full source</h3>
+<h2 id="prototype-budget-and-build-considerations">20 Prototype Budget
+and Build Considerations</h2>
+<p>The cost objective C(x) in Section 4 models a deployable,
+utility-scale device (Table ?? shows optimized designs costing
+$136k–$147k, dominated by the installation). That figure is not
+representative of what the team would need to build a small functional
+prototype for university-lab or wave-tank testing. Based on the
+candidate buoy scale in Section ?? (a ∼1 m buoy, ∼500 kg total mass), a
+realistic university-research prototype – hull, translator, magnets,
+stator windings, ballast, and basic instrumentation, but not a full
+deployable mooring/electrical-grid interconnection – is budgeted at
+roughly $4,000–$7,000 USD. This can be brought closer to $4,500 if the
+university supplies machining, electronics, lab equipment, and wave-tank
+access rather than the team sourcing them commercially. This budget is
+intended to guide a follow-on physical build phase and is kept separate
+from the C(x) cost objective used in the optimization itself, since the
+two represent different stages of development (bench-scale prototype
+vs. optimized deployable design).</p>
+<h2 id="conclusion">21 Conclusion</h2>
+<p>This project formulated the design of a direct-drive, linear
+permanent-magnet-generator point-absorber wave energy converter as a
+multi-objective, stochastic, nonconvex nonlinear program, with six
+continuous decision variables spanning buoy geometry, generator
+electromechanical parameters, and ballast mass. A weighted- sum
+scalarization, solved by sequential quadratic programming across a sweep
+of weights, produced a smooth and physically interpretable Pareto front
+trading off electrical power, structural mass, and total cost. The
+results show that, for the wave climate and material bounds considered,
+the practical design bottleneck is not hull strength but the generator’s
+force and stroke capacity, and that passive resonance tuning is not
+achievable at practical buoy sizes – both genuine, literature-consistent
+findings for direct-drive point absorbers [3], obtained here from first
+formulating, then solving, an explicit optimization problem rather than
+from ad hoc sizing. Future work could extend the model with a full
+boundary-element hydrodynamic solution, a detailed electromagnetic
+(finite-element) design of the magnet/coil geometry, a discrete
+material-selection or hull-shape (cylindrical vs. spherical) variable
+turning the current NLP into a mixed-integer nonlinear</p>
+<p>program, and an explicit metacentric-height stability constraint of
+the kind identified by comparison against real candidate buoy designs in
+Section ??.</p>
+<h2 id="references">References</h2>
+<p>[1] J. Falnes, Ocean Waves and Oscillating Systems: Linear
+Interactions Including Wave-Energy Extraction. Cambridge University
+Press, 2002. [2] J. J. Vugts, “The hydrodynamic coefficients for
+swaying, heaving and rolling cylinders in a free surface,” Report
+No. 194, Delft University of Technology, 1968. [3] M. Leijon et al.,
+“Wave Energy from the North Sea: Experiences from the Lysekil Research
+Site,” Surveys in Geophysics, vol. 29, pp. 221–240, 2008. [4] J. Nocedal
+and S. J. Wright, Numerical Optimization, 2nd ed. Springer, 2006. [5]
+S.-J. Kim, W. Koo, and M.-H. Kim, “The effects of geometrical buoy shape
+with nonlinear Froude- Krylov force on a heaving buoy point absorber,”
+International Journal of Naval Architecture and Ocean Engineering,
+vol. 13, pp. 86–101, 2021.</p>
+</body>
+</html>
