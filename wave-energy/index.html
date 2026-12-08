@@ -313,6 +313,89 @@ figure{
   }
 }
 
+
+/* Unified mathematical typesetting across the entire report */
+.math-display{
+  box-sizing:border-box;
+  width:100%;
+  max-width:820px;
+  margin:12px auto 18px;
+  padding:4px 14px;
+  overflow-x:auto;
+  text-align:center;
+}
+.math-display .math{
+  display:inline-block;
+  min-width:0;
+  width:auto;
+  color:#102f3c;
+  font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;
+  font-size:1.04rem;
+  font-weight:400;
+  line-height:1.55;
+  white-space:nowrap;
+}
+.math-display .frac,
+.equation .frac,
+.equation-wide .frac{
+  display:inline-grid;
+  grid-template-rows:auto auto;
+  vertical-align:middle;
+  text-align:center;
+  line-height:1.08;
+  margin:0 .16em;
+}
+.math-display .frac > span:first-child,
+.equation .frac > span:first-child,
+.equation-wide .frac > span:first-child{
+  border-bottom:1px solid currentColor;
+  padding:0 .26em .11em;
+}
+.math-display .frac > span:last-child,
+.equation .frac > span:last-child,
+.equation-wide .frac > span:last-child{
+  padding:.11em .26em 0;
+}
+.math-display sub,.equation sub,.equation-wide sub{
+  font-size:.72em;
+  vertical-align:-.28em;
+}
+.math-display sup,.equation sup,.equation-wide sup{
+  font-size:.72em;
+  vertical-align:.48em;
+}
+.equation,.equation-wide{
+  width:100% !important;
+  max-width:820px !important;
+  margin:12px auto 18px !important;
+  padding:4px 14px !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  text-align:center !important;
+  overflow-x:auto !important;
+}
+.equation .math,.equation-wide .math{
+  display:inline-block !important;
+  min-width:0 !important;
+  width:auto !important;
+  font-family:"Cambria Math","STIX Two Math","Times New Roman",serif !important;
+  font-size:1.04rem !important;
+  font-weight:400 !important;
+  line-height:1.55 !important;
+  white-space:nowrap !important;
+  color:#102f3c !important;
+}
+@media(max-width:600px){
+  .math-display,.equation,.equation-wide{
+    margin:10px auto 15px !important;
+    padding:3px 6px !important;
+  }
+  .math-display .math,.equation .math,.equation-wide .math{
+    font-size:.96rem !important;
+  }
+}
+
 </style>
 <meta content="Sea-Wave Energy Converter Optimization — MAE 598 project report, Arizona State University, September 2026." name="description"/></head>
 <body>
@@ -488,11 +571,11 @@ converges reliably and produces physically sensible designs.</p>
   <li><strong>Negligible resistance in wires:</strong> The internal resistance of the generator coil is assumed negligible compared with the load resistance <i>R</i><sub>L</sub>. Internal copper losses are therefore neglected, and the induced EMF is assumed to appear entirely across the load.</li>
   <li><strong>Sinusoidal sea-wave motion:</strong> The incoming sea wave is approximated as sinusoidal:</li>
 </ul>
-<div class="equation"><span class="math"><i>x</i>(t) = <i>A</i> sin(&omega;t)</span></div>
+<div class="math-display"><span class="math"><i>x</i>(t) = <i>A</i> sin(&omega;t)</span></div>
 <ul class="clean-list">
   <li><strong>Linear wave generator:</strong> The magnetic flux gradient is assumed constant and represented by</li>
 </ul>
-<div class="equation"><span class="math"><i>K</i><sub>c</sub> = <i>N</i><span class="frac"><span>d&Phi;</span><span>d<i>x</i></span></span></span></div><h2 id="mathematical-formulation">4 Mathematical Formulation</h2>
+<div class="math-display"><span class="math"><i>K</i><sub>c</sub> = <i>N</i><span class="frac"><span>d&Phi;</span><span>d<i>x</i></span></span></span></div><h2 id="mathematical-formulation">4 Mathematical Formulation</h2>
 <h3 id="device-architecture">4.1 Device Architecture</h3>
 <p>Figure 1 shows the device concept. As the buoy heaves with the
 incoming waves, the translator – carrying a stack of permanent magnets –
@@ -549,11 +632,11 @@ temperature:</p>
 <p>The current density must satisfy Jcurrent ≤ Jmax </p>
 <h3 id="magnetic-constraints">6.4 Magnetic Constraints</h3>
 <p>The magnetic flux density must remain below the allowable magnetic saturation limit:</p>
-<div class="equation">
+<div class="math-display">
   <span class="math"><i>B</i> &le; <i>B</i><sub>max</sub></span>
 </div>
 <p>The flux gradient can similarly be constrained by</p>
-<div class="equation">
+<div class="math-display">
   <span class="math">|<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>| &le; (<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sub>max</sub></span>
 </div>
 <h3 id="mass-constraint">6.5 Mass Constraint</h3>
@@ -570,7 +653,7 @@ temperature:</p>
 <h2 id="buoy-design-methodology">7 Buoy Design Methodology</h2>
 <h3 id="hydrodynamic-pressure">7.1 Hydrodynamic Pressure</h3>
 <p>The surrounding seawater is assumed to be incompressible with constant density &rho;<sub>w</sub>, and the ocean current velocity <i>U</i> is assumed constant. The drag coefficient of the cylindrical buoy is taken as a constant <i>C</i><sub>D</sub>. The equivalent hydrodynamic pressure acting on the buoy surface is</p>
-<div class="equation"><span class="math"><i>P</i><sub>w</sub> = <span class="frac"><span>1</span><span>2</span></span>&rho;<sub>w</sub><i>U</i><sup>2</sup><i>C</i><sub>D</sub></span></div>
+<div class="math-display"><span class="math"><i>P</i><sub>w</sub> = <span class="frac"><span>1</span><span>2</span></span>&rho;<sub>w</sub><i>U</i><sup>2</sup><i>C</i><sub>D</sub></span></div>
 <p>where</p>
 <ul class="clean-list">
   <li>&rho;<sub>w</sub> is the seawater density,</li>
@@ -579,12 +662,12 @@ temperature:</p>
 </ul>
 <h3 id="structural-thickness">7.2 Structural Thickness</h3>
 <p>The buoy is modeled as a thin-walled cylindrical shell subjected to an external pressure <i>P</i><sub>w</sub>. The hoop stress is</p>
-<div class="equation"><span class="math">&sigma;<sub>allowable</sub> = <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub></span><span><i>t</i><sub>s</sub></span></span></span></div>
+<div class="math-display"><span class="math">&sigma;<sub>allowable</sub> = <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub></span><span><i>t</i><sub>s</sub></span></span></span></div>
 <p>To prevent yielding,</p>
-<div class="equation"><span class="math">&sigma;<sub>allowable</sub> &le; <span class="frac"><span>&sigma;<sub>yield</sub></span><span><i>FS</i></span></span></span></div>
+<div class="math-display"><span class="math">&sigma;<sub>allowable</sub> &le; <span class="frac"><span>&sigma;<sub>yield</sub></span><span><i>FS</i></span></span></span></div>
 <p>where &sigma;<sub>yield</sub> is the material yield strength and <i>FS</i> is the safety factor.</p>
 <p>Therefore, the required shell thickness satisfies</p>
-<div class="equation"><span class="math"><i>t</i><sub>s</sub> &ge; <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub><i>FS</i></span><span>&sigma;<sub>yield</sub></span></span></span></div>
+<div class="math-display"><span class="math"><i>t</i><sub>s</sub> &ge; <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub><i>FS</i></span><span>&sigma;<sub>yield</sub></span></span></span></div>
 <p>This relationship determines the minimum shell thickness required for the buoy.</p>
 <h3 id="buoy-mass">7.3 Buoy Mass</h3>
 <p>Once the shell thickness is determined, the shell volume is</p>
@@ -756,7 +839,7 @@ Cref</p>
 <h2 id="expanded-objective-function">16 Expanded Objective Function</h2>
 <p>Substituting the electrical power expression, total mass expression, and total cost expression gives</p>
 
-<div class="equation">
+<div class="math-display">
   <span class="math">P&#772;<sub>L</sub> =
     <span class="frac">
       <span>N<sup>2</sup> (d&phi;/d<i>x</i>)<sup>2</sup> A<sup>2</sup> &omega;<sup>2</sup> R<sub>L</sub></span>
@@ -765,7 +848,7 @@ Cref</p>
   </span>
 </div>
 
-<div class="equation">
+<div class="math-display">
   <span class="math">M =
     <span class="frac">
       <span>&rho;<sub>poly</sub> &pi; H<sub>b</sub> (2R<sub>b</sub>t<sub>s</sub> &minus; t<sub>s</sub><sup>2</sup>)</span>
@@ -774,7 +857,7 @@ Cref</p>
   </span>
 </div>
 
-<div class="equation">
+<div class="math-display">
   <span class="math">C&#772;<sub>total</sub> =
     <span class="frac">
       <span>C<sub>poly</sub>m<sub>buoy</sub> + C<sub>generator</sub>m<sub>generator</sub> + C<sub>poly</sub>m<sub>support</sub></span>
@@ -785,7 +868,7 @@ Cref</p>
 
 <p>Substituting these expressions into the normalized objective function gives</p>
 
-<div class="equation equation-wide">
+<div class="math-display">
   <span class="math">J(<i>x</i>) =
     &minus;w<sub>P</sub>
     <span class="frac">
@@ -805,7 +888,7 @@ Cref</p>
 
 <p>Therefore, the complete optimization problem is</p>
 
-<div class="equation">
+<div class="math-display">
   <span class="math"><span class="operator-stack"><span>min</span><small><i>x</i></small></span>
     J(<i>x</i>)
   </span>
@@ -1038,4 +1121,3 @@ International Journal of Naval Architecture and Ocean Engineering,
 vol. 13, pp. 86–101, 2021.</p>
 </body>
 </html>
-
