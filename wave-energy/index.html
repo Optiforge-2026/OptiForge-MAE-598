@@ -29,6 +29,100 @@ figure{margin-top:34px!important;margin-bottom:42px!important;text-align:center;
 code{background:#edf2f4;padding:.12em .32em;border-radius:4px}blockquote{border-left:3px solid var(--accent);margin:20px auto;padding:4px 18px;color:var(--muted)}
 @media(max-width:760px){body{font-size:16px}header#title-block-header{padding:42px 20px}header h1{font-size:2.5rem}body>h2,body>h3,body>p,body>ul,body>ol,body>figure,body>table,body>div{margin-left:18px;margin-right:18px}#contents+ul{columns:1;padding-left:40px;margin-left:18px;margin-right:18px}.eq{padding:15px 52px 15px 14px;font-size:1rem}h2{margin-top:48px}.table-wrap{margin-left:18px;margin-right:18px}}
 @media print{html,body{background:#fff}header#title-block-header{background:#fff;color:#000;padding:20px 0;border-bottom:1px solid #aaa}header p.author,header .date,header:after{color:#333}.table-wrap,figure{box-shadow:none}a{color:#000}}
+
+/* Professional academic refinements */
+.professional-authors{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px 18px !important;
+  max-width:1050px;
+  margin-top:24px !important;
+}
+.professional-authors .author-name{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:9px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:8px;
+  background:rgba(255,255,255,.055);
+  text-align:center;
+  font-size:.96rem;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.academic-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  margin-top:18px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.82);
+  font-size:.88rem;
+}
+.academic-meta span:not(:last-child)::after{
+  content:"";
+  display:inline-block;
+  width:3px;height:3px;border-radius:50%;
+  background:rgba(255,255,255,.45);
+  margin-left:20px;
+  vertical-align:middle;
+}
+.equation{
+  position:relative;
+  margin:22px 0;
+  padding:18px 72px 18px 24px;
+  border:1px solid #d9e3e8;
+  border-left:3px solid var(--accent);
+  border-radius:8px;
+  background:#fbfcfd;
+  overflow-x:auto;
+}
+.equation .math{
+  display:block;
+  text-align:center;
+  font-family:"STIX Two Math","Cambria Math","Times New Roman",serif;
+  font-size:1.15rem;
+  line-height:1.8;
+  white-space:nowrap;
+}
+.equation .eqno{
+  position:absolute;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#61727c;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:.92rem;
+}
+.math sub{font-size:.72em;vertical-align:-.25em}
+.math sup{font-size:.72em}
+.math .frac{
+  display:inline-grid;
+  grid-template-rows:auto auto;
+  vertical-align:middle;
+  text-align:center;
+  line-height:1.15;
+  margin:0 .15em;
+}
+.math .frac > span:first-child{border-bottom:1px solid currentColor;padding:0 .25em .12em}
+.math .frac > span:last-child{padding:.12em .25em 0}
+section, h2, h3{scroll-margin-top:24px}
+h3{border-bottom:1px solid #e4eaed;padding-bottom:8px}
+@media(max-width:850px){
+  .professional-authors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .professional-authors .author-name:last-child{grid-column:1/-1;justify-self:center;min-width:220px}
+  .academic-meta{display:grid;gap:7px}
+  .academic-meta span::after{display:none !important}
+}
+@media(max-width:520px){
+  .professional-authors{grid-template-columns:1fr}
+  .professional-authors .author-name:last-child{grid-column:auto;justify-self:stretch;min-width:0}
+  .equation{padding:16px 48px 16px 14px}
+}
+
 </style>
 <meta content="Sea-Wave Energy Converter Optimization — MAE 598 project report, Arizona State University, September 2026." name="description"/></head>
 <body>
@@ -261,11 +355,16 @@ temperature:</p>
 <p>Tcoil ≤ Tmax (16)</p>
 <p>The current density must satisfy Jcurrent ≤ Jmax (17)</p>
 <h3 id="magnetic-constraints">6.4 Magnetic Constraints</h3>
-<p>The magnetic flux density must remain below the allowable magnetic
-saturation limit:</p>
-<p>B ≤ Bmax (18)</p>
-<p>The flux gradient can similarly be constrained by ⃓ ⃓ (︃ )︃ ⃓ dϕ ⃓ ⃓ ⃓
-≤ dϕ (19) ⃓ dx ⃓ dx max</p>
+<p>The magnetic flux density must remain below the allowable magnetic saturation limit:</p>
+<div class="equation">
+  <span class="math"><i>B</i> &le; <i>B</i><sub>max</sub></span>
+  <span class="eqno">(18)</span>
+</div>
+<p>The flux gradient can similarly be constrained by</p>
+<div class="equation">
+  <span class="math">|<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>| &le; (<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sub>max</sub></span>
+  <span class="eqno">(19)</span>
+</div>
 <h3 id="mass-constraint">6.5 Mass Constraint</h3>
 <p>If there is a maximum allowable system mass,</p>
 <p>Mtotal ≤ Mmax (20)</p>
@@ -339,9 +438,9 @@ allowable ratio between the buoy radius and wall thickness,</p>
 <p>Rb σyield ≤ (42) ts F S Pw The volume of polymer required for a
 hollow cylindrical buoy of height Hb , outer radius R, and wall
 thickness ts is</p>
-<p>Vpoly = πHb Rb2 − (Rb − ts )2 [︁ ]︁ (43)</p>
+<p>Vpoly = πHb Rb2 − (Rb − ts )2 [ ] (43)</p>
 <p>Expanding the expression gives</p>
-<p>Vpoly = πHb 2Rb ts − t2s (︁ )︁ (44)</p>
+<p>Vpoly = πHb 2Rb ts − t2s ( ) (44)</p>
 <p>The mass of the polymer structure is then</p>
 <p>mpoly = ρpoly Vpoly (45)</p>
 <p>where ρpoly is the density of the selected polymer. Finally, the
@@ -437,7 +536,7 @@ wave frequency, and magnetic flux gradient.</p>
 <div class="eq">P̄<sub>e</sub>(x) = <span class="frac"><span><i>K</i><sub>e</sub>(x)<sup>2</sup><i>A</i>(x)<sup>2</sup><i>ω</i><sup>2</sup></span><span>2<i>R</i><sub>L</sub>(x)</span></span><span class="no">(73)</span></div>
 <h2 id="total-mass">13 Total mass</h2>
 <p>The total mass of the system is given by</p>
-<p>Mtotal = ρpoly πHb 2Rb ts − t2s (︁ )︁ (74)</p>
+<p>Mtotal = ρpoly πHb 2Rb ts − t2s ( ) (74)</p>
 <p>To obtain the normalized mass, the total mass is divided by a
 reference mass, mref , corresponding to the reference design parameters.
 Thus, the normalized mass, M , is defined as Mtotal M= (75) Mref</p>
@@ -445,7 +544,7 @@ Thus, the normalized mass, M , is defined as Mtotal M= (75) Mref</p>
 optimization project, mref is from CorPower Ocean’s buoy, which weighs
 100 metric tons.</p>
 <p>Mref = 100000kg (76)</p>
-<p>Our normalized mass equation now becomes: (︁ )︁ ρpoly πHb 2Rb ts − t2s
+<p>Our normalized mass equation now becomes: ( ) ρpoly πHb 2Rb ts − t2s
 M= (77) Mref</p>
 <h2 id="total-cost">14 Total Cost</h2>
 <p>Ctotal Cpoly mbuoy + Cgenerator mgenerator + Cpoly msupport C̄total =
@@ -469,13 +568,13 @@ Cref</p>
 <p>P̄L Mtotal Ctotal J = −0.6 + 0.2 + 0.2 (87) Pref Mref Cref</p>
 <h2 id="expanded-objective-function">16 Expanded Objective Function</h2>
 <p>Substituting the electrical power expression, total mass expression
-and total cost expression (︃ )︃2 ## 2 dϕ N A2 ω 2 R L dx P̄L = (88) 2(RL
+and total cost expression ( )2 ## 2 dϕ N A2 ω 2 R L dx P̄L = (88) 2(RL
 )2</p>
-<p>(︁ )︁ ρpoly Hb 2Rb ts − t2s M= (89) Mref</p>
+<p>( ) ρpoly Hb 2Rb ts − t2s M= (89) Mref</p>
 <p>Ctotal Cpoly mbuoy + Cgenerator mgenerator + Cpoly msupport C̄total =
 = (90) Cref Cref</p>
 <p>into the normalized objective function gives</p>
-<p>(︃ )︃2 dϕ N2 A2 ω 2 RL (︁ )︁ dx ρpoly πHb 2Rb ts − t2s Ctotal J(x) = −wP
+<p>( )2 dϕ N2 A2 ω 2 RL ( ) dx ρpoly πHb 2Rb ts − t2s Ctotal J(x) = −wP
 + wM + wC (91) 2Pref (RL )2 Mref Cref</p>
 <p>Therefore, the complete optimization problem is</p>
 <p>min J(x) (92) x</p>
