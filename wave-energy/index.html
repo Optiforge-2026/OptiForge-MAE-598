@@ -462,7 +462,7 @@ temperature:</p>
 <p>Dmin ≤ Db ≤ Dmax (22)</p>
 <p>and Hmin ≤ Hb ≤ Hmax (23)</p>
 <p>The number of coil turns must satisfy Nmin ≤ N ≤ Nmax (24)</p>
-<p>The load resistance must satisfy RL &gt; 0 (25)</p>
+<p>The load resistance must satisfy R<sub>L</sub> &gt; 0</p>
 <h2 id="buoy-design-methodology">7 Buoy Design Methodology</h2>
 <h3 id="hydrodynamic-pressure">7.1 Hydrodynamic Pressure</h3>
 <p>The surrounding seawater is assumed to be incompressible with a
@@ -602,25 +602,25 @@ wave frequency, and magnetic flux gradient.</p>
 <div class="eq"><i>e</i>(t) = −<i>K</i><sub>e</sub> <i>Aω</i> cos(<i>ωt</i>)<span class="no">(63)</span></div>
 <h2 id="electrical-power">12 Electrical Power</h2>
 <p>If the generator is connected to a resistive load <i>R</i><sub>L</sub>, the instantaneous electrical power is</p>
-<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>e</i><sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span><span class="no">(64)</span></div>
+<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>e</i><sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span><span class="no"> </span></div>
 <p>Using <i>e</i>(t) = −<i>K</i><sub>e</sub>ẋ(t),</p>
-<div class="eq"><i>e</i>(t) = −<i>K</i><sub>e</sub>ẋ(t)<span class="no">(65)</span></div>
+<div class="eq"><i>e</i>(t) = −<i>K</i><sub>e</sub>ẋ(t)<span class="no"> </span></div>
 <p>the electrical power becomes</p>
-<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup>ẋ<sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span><span class="no">(66)</span></div>
+<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup>ẋ<sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span><span class="no"> </span></div>
 <p>For sinusoidal motion,</p>
-<div class="eq">ẋ(t) = <i>Aω</i> cos(<i>ωt</i>)<span class="no">(67)</span></div>
+<div class="eq">ẋ(t) = <i>Aω</i> cos(<i>ωt</i>)<span class="no"> </span></div>
 <p>so</p>
-<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span><i>R</i><sub>L</sub></span></span> cos<sup>2</sup>(<i>ωt</i>)<span class="no">(68)</span></div>
+<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span><i>R</i><sub>L</sub></span></span> cos<sup>2</sup>(<i>ωt</i>)<span class="no"> </span></div>
 <p>The average electrical power over one wave cycle period <i>T</i> = 2π/<i>ω</i> is defined as:</p>
-<div class="eq">P̄<sub>e</sub> = <span class="frac"><span>1</span><span><i>T</i></span></span> ∫<sub>0</sub><sup>T</sup> <i>P</i>(t) dt<span class="no">(69)</span></div>
+<div class="eq">P̄<sub>e</sub> = <span class="frac"><span>1</span><span><i>T</i></span></span> ∫<sub>0</sub><sup>T</sup> <i>P</i>(t) dt<span class="no"> </span></div>
 <p>Substituting the instantaneous power expression:</p>
-<div class="eq">P̄<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span><i>T R</i><sub>L</sub></span></span> ∫<sub>0</sub><sup>T</sup> cos<sup>2</sup>(<i>ωt</i>) dt<span class="no">(70)</span></div>
+<div class="eq">P̄<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span><i>T R</i><sub>L</sub></span></span> ∫<sub>0</sub><sup>T</sup> cos<sup>2</sup>(<i>ωt</i>) dt<span class="no"> </span></div>
 <p>Using the trigonometric identity cos<sup>2</sup>(<i>ωt</i>) = [1 + cos(2<i>ωt</i>)]/2, the integral over one period evaluates to:</p>
-<div class="eq">∫<sub>0</sub><sup>T</sup> cos<sup>2</sup>(<i>ωt</i>) dt = [ <span class="frac"><span>t</span><span>2</span></span> + <span class="frac"><span>sin(2<i>ωt</i>)</span><span>4<i>ω</i></span></span> ]<sub>0</sub><sup>T</sup> = <span class="frac"><span><i>T</i></span><span>2</span></span><span class="no">(71)</span></div>
+<div class="eq">∫<sub>0</sub><sup>T</sup> cos<sup>2</sup>(<i>ωt</i>) dt = [ <span class="frac"><span>t</span><span>2</span></span> + <span class="frac"><span>sin(2<i>ωt</i>)</span><span>4<i>ω</i></span></span> ]<sub>0</sub><sup>T</sup> = <span class="frac"><span><i>T</i></span><span>2</span></span><span class="no"> </span></div>
 <p>Substituting this back into the power equation yields:</p>
-<div class="eq">P̄<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span>2<i>R</i><sub>L</sub></span></span><span class="no">(72)</span></div>
+<div class="eq">P̄<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span>2<i>R</i><sub>L</sub></span></span><span class="no"> </span></div>
 <p>Expressing the parameters as functions of the design vector <i>x</i>, we obtain:</p>
-<div class="eq">P̄<sub>e</sub>(x) = <span class="frac"><span><i>K</i><sub>e</sub>(x)<sup>2</sup><i>A</i>(x)<sup>2</sup><i>ω</i><sup>2</sup></span><span>2<i>R</i><sub>L</sub>(x)</span></span><span class="no">(73)</span></div>
+<div class="eq">P̄<sub>e</sub>(x) = <span class="frac"><span><i>K</i><sub>e</sub>(x)<sup>2</sup><i>A</i>(x)<sup>2</sup><i>ω</i><sup>2</sup></span><span>2<i>R</i><sub>L</sub>(x)</span></span><span class="no"> </span></div>
 <h2 id="total-mass">13 Total mass</h2>
 <p>The total mass of the system is given by</p>
 <p>Mtotal = ρpoly πHb 2Rb ts − t2s ( ) (74)</p>
@@ -657,8 +657,7 @@ Cref</p>
 <p>Substituting the electrical power expression, total mass expression, and total cost expression gives</p>
 
 <div class="equation">
-  <span class="math">
-    P&#772;<sub>L</sub> =
+  <span class="math">P&#772;<sub>L</sub> =
     <span class="frac">
       <span>N<sup>2</sup> (d&phi;/d<i>x</i>)<sup>2</sup> A<sup>2</sup> &omega;<sup>2</sup> R<sub>L</sub></span>
       <span>2R<sub>L</sub><sup>2</sup></span>
@@ -667,8 +666,7 @@ Cref</p>
 </div>
 
 <div class="equation">
-  <span class="math">
-    M =
+  <span class="math">M =
     <span class="frac">
       <span>&rho;<sub>poly</sub> &pi; H<sub>b</sub> (2R<sub>b</sub>t<sub>s</sub> &minus; t<sub>s</sub><sup>2</sup>)</span>
       <span>M<sub>ref</sub></span>
@@ -677,8 +675,7 @@ Cref</p>
 </div>
 
 <div class="equation">
-  <span class="math">
-    C&#772;<sub>total</sub> =
+  <span class="math">C&#772;<sub>total</sub> =
     <span class="frac">
       <span>C<sub>poly</sub>m<sub>buoy</sub> + C<sub>generator</sub>m<sub>generator</sub> + C<sub>poly</sub>m<sub>support</sub></span>
       <span>C<sub>ref</sub></span>
@@ -689,8 +686,7 @@ Cref</p>
 <p>Substituting these expressions into the normalized objective function gives</p>
 
 <div class="equation equation-wide">
-  <span class="math">
-    J(<i>x</i>) =
+  <span class="math">J(<i>x</i>) =
     &minus;w<sub>P</sub>
     <span class="frac">
       <span>N<sup>2</sup> (d&phi;/d<i>x</i>)<sup>2</sup> A<sup>2</sup>&omega;<sup>2</sup>R<sub>L</sub></span>
@@ -710,8 +706,7 @@ Cref</p>
 <p>Therefore, the complete optimization problem is</p>
 
 <div class="equation">
-  <span class="math">
-    <span class="operator-stack"><span>min</span><small><i>x</i></small></span>
+  <span class="math"><span class="operator-stack"><span>min</span><small><i>x</i></small></span>
     J(<i>x</i>)
   </span>
 </div>
