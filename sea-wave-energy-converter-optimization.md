@@ -25,118 +25,69 @@ September 2026
 
 ## Contents
 
-1 Introduction 3
-
-2 Problem Classification 3
-
-3 Assumptions 3
-
-4 Mathematical Formulation 4 4.1 Device Architecture . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
-
-5 System Description 4 5.1 Design Variables . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 5.2
-Environmental Variables . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . 5
-
-6 Constraints 5 6.1 Mechanical Constraints . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . 5 6.2 Electrical
-Constraints . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . 5 6.3 Thermal Constraints . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 6.4 Magnetic
-Constraints . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . 6 6.5 Mass Constraint . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 6.6 Cost
-Constraint . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . 6 6.7 Geometric Constraints . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
-
-7 Buoy Design Methodology 7 7.1 Hydrodynamic Pressure . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 7.2
-Structural Thickness . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . 7 7.3 Buoy Mass . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 7.4
-Buoy Structural Sizing and Cost . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . 8 7.5 Manufacturing Cost . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 7.6
-Float Equation . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . 9
-
-8 Linear Permanent-Magnet Generator 10
-
-9 Fundamental Generator Equation 10
-
-10 Sinusoidal Wave Motion 10
-
-11 Simplified Linear Generator Model 11
-
-12 Electrical Power 11
-
-13 Total mass 12
-
-14 Total Cost 12
-
-15 Multi-Objective Optimization 12
-
-16 Expanded Objective Function 13
-
-17 Solution Methodology 14 17.1 Solver setup . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 17.2
-Multi-start / warm-start robustness . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . 14 17.3 Handling the integer variable N . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
-17.4 Weighted sum vs. ε-constraint . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . 14 17.5 Independent cross-validation .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-16
-
-18 Results and Interpretation 16 18.1 Weighted-sum sweep . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
-18.2 ε-constraint sweep . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . 16 18.3 Which constraints actually
-bind . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. 16 18.4 Sensitivity check on the electrical closure . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . 18
-
-19 Code and Reproducibility 18 19.1 Structure . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
-19.2 Full source . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . 18
-
-20 Prototype Budget and Build Considerations 18
-
-21 Conclusion 18
+- [1 Introduction](#1-introduction)
+- [2 Problem Classification](#2-problem-classification)
+- [3 Assumptions](#3-assumptions)
+- [4 Mathematical Formulation](#4-mathematical-formulation)
+  - [4.1 Device Architecture](#41-device-architecture)
+- [5 System Description](#5-system-description)
+  - [5.1 Design Variables](#51-design-variables)
+  - [5.2 Environmental Variables](#52-environmental-variables)
+- [6 Constraints](#6-constraints)
+  - [6.1 Mechanical Constraints](#61-mechanical-constraints)
+  - [6.2 Electrical Constraints](#62-electrical-constraints)
+  - [6.3 Thermal Constraints](#63-thermal-constraints)
+  - [6.4 Magnetic Constraints](#64-magnetic-constraints)
+  - [6.5 Mass Constraint](#65-mass-constraint)
+  - [6.6 Cost Constraint](#66-cost-constraint)
+  - [6.7 Geometric Constraints](#67-geometric-constraints)
+- [7 Buoy Design Methodology](#7-buoy-design-methodology)
+  - [7.1 Hydrodynamic Pressure](#71-hydrodynamic-pressure)
+  - [7.2 Structural Thickness](#72-structural-thickness)
+  - [7.3 Buoy Mass](#73-buoy-mass)
+  - [7.4 Buoy Structural Sizing and Cost](#74-buoy-structural-sizing-and-cost)
+  - [7.5 Manufacturing Cost](#75-manufacturing-cost)
+  - [7.6 Float Equation](#76-float-equation)
+- [8 Linear Permanent-Magnet Generator](#8-linear-permanent-magnet-generator)
+- [9 Fundamental Generator Equation](#9-fundamental-generator-equation)
+- [10 Sinusoidal Wave Motion](#10-sinusoidal-wave-motion)
+- [11 Simplified Linear Generator Model](#11-simplified-linear-generator-model)
+- [12 Electrical Power](#12-electrical-power)
+- [13 Total mass](#13-total-mass)
+- [14 Total Cost](#14-total-cost)
+- [15 Multi-Objective Optimization](#15-multi-objective-optimization)
+- [16 Expanded Objective Function](#16-expanded-objective-function)
+- [17 Solution Methodology](#17-solution-methodology)
+  - [17.1 Solver setup](#171-solver-setup)
+  - [17.2 Multi-start / warm-start robustness](#172-multi-start--warm-start-robustness)
+  - [17.3 Handling the integer variable N](#173-handling-the-integer-variable-n)
+  - [17.4 Weighted sum vs. ε-constraint](#174-weighted-sum-vs-ε-constraint)
+  - [17.5 Independent cross-validation](#175-independent-cross-validation)
+- [18 Results and Interpretation](#18-results-and-interpretation)
+  - [18.1 Weighted-sum sweep](#181-weighted-sum-sweep)
+  - [18.2 ε-constraint sweep](#182-ε-constraint-sweep)
+  - [18.3 Which constraints actually bind](#183-which-constraints-actually-bind)
+  - [18.4 Sensitivity check on the electrical closure](#184-sensitivity-check-on-the-electrical-closure)
+- [19 Code and Reproducibility](#19-code-and-reproducibility)
+  - [19.1 Structure](#191-structure)
+  - [19.2 Full source](#192-full-source)
+- [20 Prototype Budget and Build Considerations](#20-prototype-budget-and-build-considerations)
+- [21 Conclusion](#21-conclusion)
+- [References](#references)
 
 ## List of Figures
 
-## 1 Device schematic: heaving buoy, translator, permanent magnets, and stator/coil linear gen-
-
-erator. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . 4 \## 2 Power vs. mass (left) and
-power vs. cost (right). Weighted-sum points (dots, colored by λP ) reach
-only the two extreme designs of Table 5; the ε-constraint sweep (red
-line) fills in the non-convex ramp that weighted-sum scalarization
-cannot reach, up to the equipment-rating ceiling at P̄ ≈ 32kW . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-17
+1. **Device schematic** — heaving buoy, translator, permanent magnets, and stator/coil linear generator. (Figure 1)
+2. **Power vs. mass and power vs. cost** — weighted-sum and ε-constraint optimization results. (Figure 2)
 
 ## List of Tables
 
-## 1 Decision variables and types. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
-
-## 2 Closure assumptions added to make the report's formulation numerically solvable. . . . . . . 15
-
-## 3 Decision-variable bounds used in the NLP. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
-
-## 4 Constraint set (Section 4 of the report), each written as g(x) ≥ 0. . . . . . . . . . . . . . . . . 15
-
-## 5 Weighted-sum sweep: the two distinct designs it reaches (after integer-N polishing). All ten
-
-λP ∈ \[0.11, 0.98\] values map to the same design. . . . . . . . . . . .
-. . . . . . . . . . . . . . . 17 \## 6 ε-constraint sweep: unique
-designs (after integer-N polishing); mass budgets above 48.1kg repeat
-the last row. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . 17
+1. Decision variables and types.
+2. Closure assumptions added to make the report's formulation numerically solvable.
+3. Decision-variable bounds used in the NLP.
+4. Constraint set, each written as `g(x) ≥ 0`.
+5. Weighted-sum sweep: the two distinct designs it reaches after integer-`N` polishing.
+6. ε-constraint sweep: unique designs after integer-`N` polishing.
 
 ## 1 Introduction
 
@@ -895,3 +846,4 @@ Nocedal and S. J. Wright, Numerical Optimization, 2nd ed. Springer,
 geometrical buoy shape with nonlinear Froude- Krylov force on a heaving
 buoy point absorber," International Journal of Naval Architecture and
 Ocean Engineering, vol. 13, pp. 86--101, 2021.
+
