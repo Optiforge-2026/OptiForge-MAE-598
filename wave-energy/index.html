@@ -396,6 +396,11 @@ figure{
   }
 }
 
+
+.objective-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:820px!important;margin:10px auto 18px!important}
+.objective-grid .math-display{margin:0!important;padding:7px 8px!important;border:1px solid #e1e7ea!important;border-radius:7px!important;background:#fbfcfd!important}
+@media(max-width:650px){.objective-grid{grid-template-columns:1fr}}
+
 </style>
 <meta content="Sea-Wave Energy Converter Optimization — MAE 598 project report, Arizona State University, September 2026." name="description"/></head>
 <body>
@@ -566,16 +571,15 @@ converges reliably and produces physically sensible designs.</p>
 <h2 id="assumptions">3 Assumptions</h2>
 <p>To simplify the optimization problem and make it solvable, several assumptions are made.</p>
 <ul class="clean-list">
-  <li><strong>1-Degree of Freedom:</strong> The buoy is assumed to move only vertically, simplifying the problem to a two-dimensional vibration analysis without energy loss due to sideways motion or pitch.</li>
-  <li><strong>Incompressible water:</strong> The surrounding seawater is assumed to be incompressible, with hydrostatic pressure transmitted uniformly to the outer surface of the cylindrical float.</li>
-  <li><strong>Negligible resistance in wires:</strong> The internal resistance of the generator coil is assumed negligible compared with the load resistance <i>R</i><sub>L</sub>. Internal copper losses are therefore neglected, and the induced EMF is assumed to appear entirely across the load.</li>
-  <li><strong>Sinusoidal sea-wave motion:</strong> The incoming sea wave is approximated as sinusoidal:</li>
+<li><strong>1-Degree of Freedom:</strong> The buoy is assumed to move only vertically, simplifying the problem to a two-dimensional vibration analysis without energy loss due to sideways motion or pitch.</li>
+<li><strong>Incompressible water:</strong> The surrounding seawater is assumed to be incompressible, with hydrostatic pressure transmitted uniformly to the outer surface of the cylindrical float.</li>
+<li><strong>Negligible resistance in wires:</strong> The internal resistance of the generator coil is assumed negligible compared with the load resistance <i>R</i><sub>L</sub>. Internal copper losses are neglected, and the induced EMF is assumed to appear entirely across the load.</li>
+<li><strong>Sinusoidal sea-wave motion:</strong> The incoming sea wave is approximated as sinusoidal:</li>
 </ul>
 <div class="math-display"><span class="math"><i>x</i>(t) = <i>A</i> sin(&omega;t)</span></div>
-<ul class="clean-list">
-  <li><strong>Linear wave generator:</strong> The magnetic flux gradient is assumed constant and represented by</li>
-</ul>
-<div class="math-display"><span class="math"><i>K</i><sub>c</sub> = <i>N</i><span class="frac"><span>d&Phi;</span><span>d<i>x</i></span></span></span></div><h2 id="mathematical-formulation">4 Mathematical Formulation</h2>
+<ul class="clean-list"><li><strong>Linear wave generator:</strong> The magnetic flux gradient is assumed constant and represented by</li></ul>
+<div class="math-display"><span class="math"><i>K</i><sub>c</sub> = <i>N</i><span class="frac"><span>d&Phi;</span><span>d<i>x</i></span></span></span></div>
+<h2 id="mathematical-formulation">4 Mathematical Formulation</h2>
 <h3 id="device-architecture">4.1 Device Architecture</h3>
 <p>Figure 1 shows the device concept. As the buoy heaves with the
 incoming waves, the translator – carrying a stack of permanent magnets –
@@ -606,70 +610,14 @@ through one coil,  e(t) = induced voltage. </p>
 [Rb , ts , Hb , N, B, g, RL ]⊤ and summarized in Table 1.</p>
 <div class="table-wrap"><table><caption>Table 1: Decision variables and types.</caption><thead><tr><th>Symbol</th><th>Description</th><th>Units</th><th>Variable Type</th></tr></thead><tbody><tr><td>Rb</td><td>Buoy radius</td><td>m</td><td>Continuous</td></tr><tr><td>ts</td><td>Hull shell wall thickness</td><td>m</td><td>Continuous</td></tr><tr><td>Hb</td><td>Buoy height</td><td>m</td><td>Continuous</td></tr><tr><td>N</td><td>number of coil turns</td><td>– (turns)</td><td>Integer</td></tr><tr><td>B</td><td>Magnetic flux density</td><td>T</td><td>Continuous</td></tr><tr><td>g</td><td>Magnet–coil air gap</td><td>m</td><td>Continuous</td></tr><tr><td>RL</td><td>External load resistance</td><td>Ω</td><td>Continuous</td></tr></tbody></table></div>
 
-<h3 id="environmental-variables">5.2 Environmental Variables</h3>
-<p>The wave amplitude and wave frequency should generally be treated as
-environmental inputs rather than freely selectable design variables: A =
-Awave </p>
-<p>and ω = ωwave </p>
-<p>The designer should therefore optimize the system so that it extracts
-the maximum possible energy from the available wave conditions.</p>
-<h2 id="constraints">6 Constraints</h2>
+<h3 id="environmental-variables">5.2 Environmental Variables</h3><p>The wave amplitude and wave frequency should generally be treated as environmental inputs rather than freely selectable design variables:</p>
+<div class="math-display"><span class="math"><i>A</i> = <i>A</i><sub>wave</sub></span></div>
+<p>and</p><div class="math-display"><span class="math">&omega; = &omega;<sub>wave</sub></span></div>
+<p>The designer should therefore optimize the system so that it extracts the maximum possible energy from the available wave conditions.</p><h2 id="constraints">6 Constraints</h2>
 <p>The optimization problem is subject to mechanical, electrical,
 thermal, magnetic, geometric, mass, and cost constraints.</p>
-<h3 id="mechanical-constraints">6.1 Mechanical Constraints</h3>
-<p>The displacement must remain within the allowable generator
-stroke:</p>
-<p>|x(t)| ≤ xmax </p>
-<p>The velocity must satisfy |ẋ(t)| ≤ vmax </p>
-<p>The acceleration must satisfy |ẍ(t)| ≤ amax </p>
-<h3 id="electrical-constraints">6.2 Electrical Constraints</h3>
-<p>The generated voltage must satisfy Vmax ≤ Vrated </p>
-<p>The generator current must satisfy Imax ≤ Irated </p>
-<h3 id="thermal-constraints">6.3 Thermal Constraints</h3>
-<p>The coil temperature must remain below the allowable operating
-temperature:</p>
-<p>Tcoil ≤ Tmax </p>
-<p>The current density must satisfy Jcurrent ≤ Jmax </p>
-<h3 id="magnetic-constraints">6.4 Magnetic Constraints</h3>
-<p>The magnetic flux density must remain below the allowable magnetic saturation limit:</p>
-<div class="math-display">
-  <span class="math"><i>B</i> &le; <i>B</i><sub>max</sub></span>
-</div>
-<p>The flux gradient can similarly be constrained by</p>
-<div class="math-display">
-  <span class="math">|<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>| &le; (<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sub>max</sub></span>
-</div>
-<h3 id="mass-constraint">6.5 Mass Constraint</h3>
-<p>If there is a maximum allowable system mass,</p>
-<p>Mtotal ≤ Mmax </p>
-<h3 id="cost-constraint">6.6 Cost Constraint</h3>
-<p>If the project has a fixed budget, Ctotal ≤ Cmax </p>
-<h3 id="geometric-constraints">6.7 Geometric Constraints</h3>
-<p>The buoy diameter and height may be constrained by</p>
-<p>Dmin ≤ Db ≤ Dmax </p>
-<p>and Hmin ≤ Hb ≤ Hmax </p>
-<p>The number of coil turns must satisfy Nmin ≤ N ≤ Nmax </p>
-<p>The load resistance must satisfy R<sub>L</sub> &gt; 0</p>
-<h2 id="buoy-design-methodology">7 Buoy Design Methodology</h2>
-<h3 id="hydrodynamic-pressure">7.1 Hydrodynamic Pressure</h3>
-<p>The surrounding seawater is assumed to be incompressible with constant density &rho;<sub>w</sub>, and the ocean current velocity <i>U</i> is assumed constant. The drag coefficient of the cylindrical buoy is taken as a constant <i>C</i><sub>D</sub>. The equivalent hydrodynamic pressure acting on the buoy surface is</p>
-<div class="math-display"><span class="math"><i>P</i><sub>w</sub> = <span class="frac"><span>1</span><span>2</span></span>&rho;<sub>w</sub><i>U</i><sup>2</sup><i>C</i><sub>D</sub></span></div>
-<p>where</p>
-<ul class="clean-list">
-  <li>&rho;<sub>w</sub> is the seawater density,</li>
-  <li><i>U</i> is the current velocity, and</li>
-  <li><i>C</i><sub>D</sub> is the drag coefficient.</li>
-</ul>
-<h3 id="structural-thickness">7.2 Structural Thickness</h3>
-<p>The buoy is modeled as a thin-walled cylindrical shell subjected to an external pressure <i>P</i><sub>w</sub>. The hoop stress is</p>
-<div class="math-display"><span class="math">&sigma;<sub>allowable</sub> = <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub></span><span><i>t</i><sub>s</sub></span></span></span></div>
-<p>To prevent yielding,</p>
-<div class="math-display"><span class="math">&sigma;<sub>allowable</sub> &le; <span class="frac"><span>&sigma;<sub>yield</sub></span><span><i>FS</i></span></span></span></div>
-<p>where &sigma;<sub>yield</sub> is the material yield strength and <i>FS</i> is the safety factor.</p>
-<p>Therefore, the required shell thickness satisfies</p>
-<div class="math-display"><span class="math"><i>t</i><sub>s</sub> &ge; <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub><i>FS</i></span><span>&sigma;<sub>yield</sub></span></span></span></div>
-<p>This relationship determines the minimum shell thickness required for the buoy.</p>
-<h3 id="buoy-mass">7.3 Buoy Mass</h3>
+<h3 id="mechanical-constraints">6.1 Mechanical Constraints</h3><p>The displacement must remain within the allowable generator stroke:</p><div class="math-display"><span class="math">|<i>x</i>(t)| &le; <i>x</i><sub>max</sub></span></div><p>The velocity must satisfy</p><div class="math-display"><span class="math">|x&#775;(t)| &le; <i>v</i><sub>max</sub></span></div><p>The acceleration must satisfy</p><div class="math-display"><span class="math">|x&#776;(t)| &le; <i>a</i><sub>max</sub></span></div><h3 id="electrical-constraints">6.2 Electrical Constraints</h3><p>The generated voltage must satisfy</p><div class="math-display"><span class="math"><i>V</i><sub>max</sub> &le; <i>V</i><sub>rated</sub></span></div><p>The generator current must satisfy</p><div class="math-display"><span class="math"><i>I</i><sub>max</sub> &le; <i>I</i><sub>rated</sub></span></div><h3 id="thermal-constraints">6.3 Thermal Constraints</h3><p>The coil temperature must remain below the allowable operating temperature:</p><div class="math-display"><span class="math"><i>T</i><sub>coil</sub> &le; <i>T</i><sub>max</sub></span></div><p>The current density must satisfy</p><div class="math-display"><span class="math"><i>J</i><sub>current</sub> &le; <i>J</i><sub>max</sub></span></div><h3 id="magnetic-constraints">6.4 Magnetic Constraints</h3><p>The magnetic flux density must remain below the allowable magnetic saturation limit:</p><div class="math-display"><span class="math"><i>B</i> &le; <i>B</i><sub>max</sub></span></div><p>The flux gradient can similarly be constrained by</p><div class="math-display"><span class="math">|<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>| &le; (<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sub>max</sub></span></div><h3 id="mass-constraint">6.5 Mass Constraint</h3><p>If there is a maximum allowable system mass,</p><div class="math-display"><span class="math"><i>M</i><sub>total</sub> &le; <i>M</i><sub>max</sub></span></div><h3 id="cost-constraint">6.6 Cost Constraint</h3><p>If the project has a fixed budget,</p><div class="math-display"><span class="math"><i>C</i><sub>total</sub> &le; <i>C</i><sub>max</sub></span></div><h3 id="geometric-constraints">6.7 Geometric Constraints</h3><p>The buoy diameter and height may be constrained by</p><div class="math-display"><span class="math"><i>D</i><sub>min</sub> &le; <i>D</i><sub>b</sub> &le; <i>D</i><sub>max</sub></span></div><p>and</p><div class="math-display"><span class="math"><i>H</i><sub>min</sub> &le; <i>H</i><sub>b</sub> &le; <i>H</i><sub>max</sub></span></div><p>The number of coil turns must satisfy</p><div class="math-display"><span class="math"><i>N</i><sub>min</sub> &le; <i>N</i> &le; <i>N</i><sub>max</sub></span></div><p>The load resistance must satisfy</p><div class="math-display"><span class="math"><i>R</i><sub>L</sub> &gt; 0</span></div><h2 id="buoy-design-methodology">7 Buoy Design Methodology</h2>
+<h3 id="hydrodynamic-pressure">7.1 Hydrodynamic Pressure</h3><p>The surrounding seawater is assumed to be incompressible with constant density &rho;<sub>w</sub>, and the ocean current velocity <i>U</i> is assumed constant. The drag coefficient of the cylindrical buoy is taken as a constant <i>C</i><sub>D</sub>. The equivalent hydrodynamic pressure acting on the buoy surface is</p><div class="math-display"><span class="math"><i>P</i><sub>w</sub> = <span class="frac"><span>1</span><span>2</span></span>&rho;<sub>w</sub><i>U</i><sup>2</sup><i>C</i><sub>D</sub></span></div><p>where</p><ul class="clean-list"><li>&rho;<sub>w</sub> is the seawater density,</li><li><i>U</i> is the current velocity, and</li><li><i>C</i><sub>D</sub> is the drag coefficient.</li></ul><h3 id="structural-thickness">7.2 Structural Thickness</h3><p>The buoy is modeled as a thin-walled cylindrical shell subjected to an external pressure <i>P</i><sub>w</sub>. The hoop stress is</p><div class="math-display"><span class="math">&sigma;<sub>allowable</sub> = <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub></span><span><i>t</i><sub>s</sub></span></span></span></div><p>To prevent yielding,</p><div class="math-display"><span class="math">&sigma;<sub>allowable</sub> &le; <span class="frac"><span>&sigma;<sub>yield</sub></span><span><i>FS</i></span></span></span></div><p>where &sigma;<sub>yield</sub> is the material yield strength and <i>FS</i> is the safety factor.</p><p>Therefore,</p><div class="math-display"><span class="math"><i>t</i><sub>s</sub> &ge; <span class="frac"><span><i>P</i><sub>w</sub><i>R</i><sub>b</sub><i>FS</i></span><span>&sigma;<sub>yield</sub></span></span></span></div><p>This equation determines the minimum shell thickness required for the buoy.</p><h3 id="buoy-mass">7.3 Buoy Mass</h3>
 <p>Once the shell thickness is determined, the shell volume is</p>
 <p>Vs = πHb (2Rb ts − t2s ) </p>
 <p>where Hb is the height of the buoy. The buoy mass is then calculated
@@ -719,20 +667,7 @@ thickness ts is</p>
 material cost of the buoy can be estimated as</p>
 <p>Cbuoy = mpoly Cpoly </p>
 <p>where Cpoly is the material cost per unit mass.</p>
-<h3 id="manufacturing-cost">7.5 Manufacturing Cost</h3>
-<p>Assuming the material cost is proportional to the material mass,</p>
-<p>Ctotal = Cpoly mbuoy + Cgenerator mgenerator + Cpoly msupport </p>
-<p>where</p>
-<p>– Cpoly is the unit price of the polymer($1.4/kg).</p>
-<p>The Cpoly is solved in the previous section. The material for the
-support is also polyethylene. The volume of the support is: Vsupport =
-π/4d2rod hrod  Where drod is the diameter of the support rod and
-hrod is the length of the rod. They are assume to be 1m and 30m,
-respectively. However, lastly these values are subject to change with
-varying location be placed. The importance of the value With Eq. (48),
-the mass of the support could be found.</p>
-<p>msupport = Vsupport ∗ ρpoly </p>
-<h3 id="float-equation">7.6 Float Equation</h3>
+<h3 id="manufacturing-cost">7.5 Manufacturing Cost</h3><p>Assuming the material cost is proportional to material mass,</p><div class="math-display"><span class="math"><i>C</i><sub>total</sub> = <i>C</i><sub>poly</sub><i>m</i><sub>buoy</sub> + <i>C</i><sub>generator</sub><i>m</i><sub>generator</sub> + <i>C</i><sub>poly</sub><i>m</i><sub>support</sub></span></div><p>The unit price of the polymer is $1.4/kg. The support is also polyethylene. Its volume is</p><div class="math-display"><span class="math"><i>V</i><sub>support</sub> = <span class="frac"><span>&pi;</span><span>4</span></span><i>d</i><sub>rod</sub><sup>2</sup><i>h</i><sub>rod</sub></span></div><p>and the support mass is</p><div class="math-display"><span class="math"><i>m</i><sub>support</sub> = <i>V</i><sub>support</sub>&rho;<sub>poly</sub></span></div><h3 id="float-equation">7.6 Float Equation</h3>
 <p>The buoy is assumed to float in static equilibrium on the sea
 surface. Therefore, the buoyancy force is equal to the weight of the
 buoy. Fb = mg </p>
@@ -763,60 +698,7 @@ induced voltage can be written as</p>
 <p>This equation establishes the relationship between the mechanical
 motion of the buoy and the electrical voltage generated by the linear
 generator.</p>
-<h2 id="sinusoidal-wave-motion">10 Sinusoidal Wave Motion</h2>
-<p>If the vertical motion of the buoy is approximated as sinusoidal,
-then</p>
-<p>x(t) = A sin(ωt) </p>
-<p>where A is the wave-induced displacement amplitude and ω is the
-angular frequency of the wave. The translator velocity is therefore ẋ(t)
-= Aω cos(ωt) </p>
-<p>Substituting this expression into the generator equation gives</p>
-<p>dΦ(x) e(t) = −N Aω cos(ωt)  dx</p>
-<p>This shows that the generated voltage depends on the wave amplitude,
-wave frequency, and magnetic flux gradient.</p>
-<h2 id="simplified-linear-generator-model">11 Simplified Linear Generator Model</h2>
-<p>For a simplified linear model, the flux gradient can be approximated as constant. Define the back-electromotive-force constant as</p>
-<div class="eq"><i>K</i><sub>e</sub> = <i>N</i> <span class="frac"><span>dΦ</span><span>dx</span></span><span class="no"> </span></div>
-<p>The generator voltage then becomes</p>
-<div class="eq"><i>e</i>(t) = −<i>K</i><sub>e</sub> ẋ(t)<span class="no"> </span></div>
-<p>In terms of voltage magnitude,</p>
-<div class="eq">|<i>e</i>(t)| = <i>K</i><sub>e</sub> |ẋ(t)|<span class="no"> </span></div>
-<p>For sinusoidal motion,</p>
-<div class="eq"><i>e</i>(t) = −<i>K</i><sub>e</sub> <i>Aω</i> cos(<i>ωt</i>)<span class="no"> </span></div>
-<h2 id="electrical-power">12 Electrical Power</h2>
-<p>If the generator is connected to a resistive load <i>R</i><sub>L</sub>, the instantaneous electrical power is</p>
-<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>e</i><sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span><span class="no"> </span></div>
-<p>Using <i>e</i>(t) = −<i>K</i><sub>e</sub>ẋ(t),</p>
-<div class="eq"><i>e</i>(t) = −<i>K</i><sub>e</sub>ẋ(t)<span class="no"> </span></div>
-<p>the electrical power becomes</p>
-<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup>ẋ<sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span><span class="no"> </span></div>
-<p>For sinusoidal motion,</p>
-<div class="eq">ẋ(t) = <i>Aω</i> cos(<i>ωt</i>)<span class="no"> </span></div>
-<p>so</p>
-<div class="eq"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span><i>R</i><sub>L</sub></span></span> cos<sup>2</sup>(<i>ωt</i>)<span class="no"> </span></div>
-<p>The average electrical power over one wave cycle period <i>T</i> = 2π/<i>ω</i> is defined as:</p>
-<div class="eq">P̄<sub>e</sub> = <span class="frac"><span>1</span><span><i>T</i></span></span> ∫<sub>0</sub><sup>T</sup> <i>P</i>(t) dt<span class="no"> </span></div>
-<p>Substituting the instantaneous power expression:</p>
-<div class="eq">P̄<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span><i>T R</i><sub>L</sub></span></span> ∫<sub>0</sub><sup>T</sup> cos<sup>2</sup>(<i>ωt</i>) dt<span class="no"> </span></div>
-<p>Using the trigonometric identity cos<sup>2</sup>(<i>ωt</i>) = [1 + cos(2<i>ωt</i>)]/2, the integral over one period evaluates to:</p>
-<div class="eq">∫<sub>0</sub><sup>T</sup> cos<sup>2</sup>(<i>ωt</i>) dt = [ <span class="frac"><span>t</span><span>2</span></span> + <span class="frac"><span>sin(2<i>ωt</i>)</span><span>4<i>ω</i></span></span> ]<sub>0</sub><sup>T</sup> = <span class="frac"><span><i>T</i></span><span>2</span></span><span class="no"> </span></div>
-<p>Substituting this back into the power equation yields:</p>
-<div class="eq">P̄<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup><i>ω</i><sup>2</sup></span><span>2<i>R</i><sub>L</sub></span></span><span class="no"> </span></div>
-<p>Expressing the parameters as functions of the design vector <i>x</i>, we obtain:</p>
-<div class="eq">P̄<sub>e</sub>(x) = <span class="frac"><span><i>K</i><sub>e</sub>(x)<sup>2</sup><i>A</i>(x)<sup>2</sup><i>ω</i><sup>2</sup></span><span>2<i>R</i><sub>L</sub>(x)</span></span><span class="no"> </span></div>
-<h2 id="total-mass">13 Total mass</h2>
-<p>The total mass of the system is given by</p>
-<p>Mtotal = ρpoly πHb 2Rb ts − t2s ( ) </p>
-<p>To obtain the normalized mass, the total mass is divided by a
-reference mass, mref , corresponding to the reference design parameters.
-Thus, the normalized mass, M , is defined as Mtotal M=  Mref</p>
-<p>The reference mass is given by is from any existing project. For this
-optimization project, mref is from CorPower Ocean’s buoy, which weighs
-100 metric tons.</p>
-<p>Mref = 100000kg </p>
-<p>Our normalized mass equation now becomes: ( ) ρpoly πHb 2Rb ts − t2s
-M=  Mref</p>
-<h2 id="total-cost">14 Total Cost</h2>
+<h2 id="sinusoidal-wave-motion">10 Sinusoidal Wave Motion</h2><p>If the vertical motion is approximated as sinusoidal,</p><div class="math-display"><span class="math"><i>x</i>(t) = <i>A</i> sin(&omega;t)</span></div><p>The translator velocity is</p><div class="math-display"><span class="math">x&#775;(t) = <i>A</i>&omega; cos(&omega;t)</span></div><p>Substituting into the generator equation gives</p><div class="math-display"><span class="math"><i>e</i>(t) = &minus;<i>N</i><span class="frac"><span>d&Phi;(<i>x</i>)</span><span>d<i>x</i></span></span><i>A</i>&omega; cos(&omega;t)</span></div><p>The generated voltage therefore depends on wave amplitude, wave frequency, and magnetic flux gradient.</p><h2 id="simplified-linear-generator-model">11 Simplified Linear Generator Model</h2><p>For a simplified linear model, the flux gradient is approximated as constant. Define the back-EMF constant as</p><div class="math-display"><span class="math"><i>K</i><sub>e</sub> = <i>N</i><span class="frac"><span>d&Phi;</span><span>d<i>x</i></span></span></span></div><p>The generator voltage becomes</p><div class="math-display"><span class="math"><i>e</i>(t) = &minus;<i>K</i><sub>e</sub>x&#775;(t)</span></div><p>In magnitude,</p><div class="math-display"><span class="math">|<i>e</i>(t)| = <i>K</i><sub>e</sub>|x&#775;(t)|</span></div><p>For sinusoidal motion,</p><div class="math-display"><span class="math"><i>e</i>(t) = &minus;<i>K</i><sub>e</sub><i>A</i>&omega; cos(&omega;t)</span></div><h2 id="electrical-power">12 Electrical Power</h2><p>For a resistive load <i>R</i><sub>L</sub>, the instantaneous electrical power is</p><div class="math-display"><span class="math"><i>P</i>(t) = <span class="frac"><span><i>e</i><sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span></span></div><p>Using <i>e</i>(t) = &minus;<i>K</i><sub>e</sub>x&#775;(t),</p><div class="math-display"><span class="math"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup>x&#775;<sup>2</sup>(t)</span><span><i>R</i><sub>L</sub></span></span></span></div><p>For sinusoidal motion,</p><div class="math-display"><span class="math">x&#775;(t) = <i>A</i>&omega; cos(&omega;t)</span></div><div class="math-display"><span class="math"><i>P</i>(t) = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup></span><span><i>R</i><sub>L</sub></span></span> cos<sup>2</sup>(&omega;t)</span></div><p>Over one wave period <i>T</i> = 2&pi;/&omega;, the average electrical power is</p><div class="math-display"><span class="math">P&#772;<sub>e</sub> = <span class="frac"><span>1</span><span><i>T</i></span></span>&int;<sub>0</sub><sup>T</sup><i>P</i>(t)dt</span></div><p>Substitution gives</p><div class="math-display"><span class="math">P&#772;<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup></span><span><i>T R</i><sub>L</sub></span></span>&int;<sub>0</sub><sup>T</sup>cos<sup>2</sup>(&omega;t)dt</span></div><p>Since</p><div class="math-display"><span class="math">&int;<sub>0</sub><sup>T</sup>cos<sup>2</sup>(&omega;t)dt = <span class="frac"><span><i>T</i></span><span>2</span></span></span></div><p>the average power becomes</p><div class="math-display"><span class="math">P&#772;<sub>e</sub> = <span class="frac"><span><i>K</i><sub>e</sub><sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup></span><span>2<i>R</i><sub>L</sub></span></span></span></div><p>As a function of the design vector,</p><div class="math-display"><span class="math">P&#772;<sub>e</sub>(<i>x</i>) = <span class="frac"><span><i>K</i><sub>e</sub>(<i>x</i>)<sup>2</sup><i>A</i>(<i>x</i>)<sup>2</sup>&omega;<sup>2</sup></span><span>2<i>R</i><sub>L</sub>(<i>x</i>)</span></span></span></div><h2 id="total-mass">13 Total mass</h2><p>The total mass is</p><div class="math-display"><span class="math"><i>M</i><sub>total</sub> = &rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span></div><p>The normalized mass is</p><div class="math-display"><span class="math"><i>M</i> = <span class="frac"><span><i>M</i><sub>total</sub></span><span><i>M</i><sub>ref</sub></span></span></span></div><p>For this optimization project,</p><div class="math-display"><span class="math"><i>M</i><sub>ref</sub> = 100000 kg</span></div><p>Thus,</p><div class="math-display"><span class="math"><i>M</i> = <span class="frac"><span>&rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span><span><i>M</i><sub>ref</sub></span></span></span></div><h2 id="total-cost">14 Total Cost</h2>
 <p>Ctotal Cpoly mbuoy + Cgenerator mgenerator + Cpoly msupport C̄total =
 =  Cref Cref</p>
 <h2 id="multi-objective-optimization">15 Multi-Objective
@@ -836,64 +718,13 @@ Cref</p>
 <p>wP = 0.6, wM = 0.2, wC = 0.2. </p>
 <p>The objective function then becomes</p>
 <p>P̄L Mtotal Ctotal J = −0.6 + 0.2 + 0.2  Pref Mref Cref</p>
-<h2 id="expanded-objective-function">16 Expanded Objective Function</h2>
-<p>Substituting the electrical power expression, total mass expression, and total cost expression gives</p>
-
-<div class="math-display">
-  <span class="math">P&#772;<sub>L</sub> =
-    <span class="frac">
-      <span>N<sup>2</sup> (d&phi;/d<i>x</i>)<sup>2</sup> A<sup>2</sup> &omega;<sup>2</sup> R<sub>L</sub></span>
-      <span>2R<sub>L</sub><sup>2</sup></span>
-    </span>
-  </span>
-</div>
-
-<div class="math-display">
-  <span class="math">M =
-    <span class="frac">
-      <span>&rho;<sub>poly</sub> &pi; H<sub>b</sub> (2R<sub>b</sub>t<sub>s</sub> &minus; t<sub>s</sub><sup>2</sup>)</span>
-      <span>M<sub>ref</sub></span>
-    </span>
-  </span>
-</div>
-
-<div class="math-display">
-  <span class="math">C&#772;<sub>total</sub> =
-    <span class="frac">
-      <span>C<sub>poly</sub>m<sub>buoy</sub> + C<sub>generator</sub>m<sub>generator</sub> + C<sub>poly</sub>m<sub>support</sub></span>
-      <span>C<sub>ref</sub></span>
-    </span>
-  </span>
-</div>
-
-<p>Substituting these expressions into the normalized objective function gives</p>
-
-<div class="math-display">
-  <span class="math">J(<i>x</i>) =
-    &minus;w<sub>P</sub>
-    <span class="frac">
-      <span>N<sup>2</sup> (d&phi;/d<i>x</i>)<sup>2</sup> A<sup>2</sup>&omega;<sup>2</sup>R<sub>L</sub></span>
-      <span>2P<sub>ref</sub>R<sub>L</sub><sup>2</sup></span>
-    </span>
-    + w<sub>M</sub>
-    <span class="frac">
-      <span>&rho;<sub>poly</sub>&pi;H<sub>b</sub>(2R<sub>b</sub>t<sub>s</sub>&minus;t<sub>s</sub><sup>2</sup>)</span>
-      <span>M<sub>ref</sub></span>
-    </span>
-    + w<sub>C</sub>
-    <span class="frac"><span>C<sub>total</sub></span><span>C<sub>ref</sub></span>
-    </span>
-  </span>
-</div>
-
-<p>Therefore, the complete optimization problem is</p>
-
-<div class="math-display">
-  <span class="math"><span class="operator-stack"><span>min</span><small><i>x</i></small></span>
-    J(<i>x</i>)
-  </span>
-</div>
-<h2 id="solution-methodology">17 Solution Methodology</h2>
+<h2 id="expanded-objective-function">16 Expanded Objective Function</h2><p>Substituting the electrical power, total mass, and total cost expressions gives</p>
+<div class="math-display"><span class="math">P&#772;<sub>L</sub> = <span class="frac"><span><i>N</i><sup>2</sup>(<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup><i>R</i><sub>L</sub></span><span>2<i>R</i><sub>L</sub><sup>2</sup></span></span></span></div>
+<div class="math-display"><span class="math"><i>M</i> = <span class="frac"><span>&rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span><span><i>M</i><sub>ref</sub></span></span></span></div>
+<div class="math-display"><span class="math">C&#772;<sub>total</sub> = <span class="frac"><span><i>C</i><sub>poly</sub><i>m</i><sub>buoy</sub> + <i>C</i><sub>generator</sub><i>m</i><sub>generator</sub> + <i>C</i><sub>poly</sub><i>m</i><sub>support</sub></span><span><i>C</i><sub>ref</sub></span></span></span></div>
+<p>Substitution into the normalized objective function yields</p>
+<div class="math-display"><span class="math"><i>J</i>(<i>x</i>) = &minus;<i>w</i><sub>P</sub><span class="frac"><span><i>N</i><sup>2</sup>(<span class="frac"><span>d&phi;</span><span>d<i>x</i></span></span>)<sup>2</sup><i>A</i><sup>2</sup>&omega;<sup>2</sup><i>R</i><sub>L</sub></span><span>2<i>P</i><sub>ref</sub><i>R</i><sub>L</sub><sup>2</sup></span></span> + <i>w</i><sub>M</sub><span class="frac"><span>&rho;<sub>poly</sub>&pi;<i>H</i><sub>b</sub>(2<i>R</i><sub>b</sub><i>t</i><sub>s</sub> &minus; <i>t</i><sub>s</sub><sup>2</sup>)</span><span><i>M</i><sub>ref</sub></span></span> + <i>w</i><sub>C</sub><span class="frac"><span><i>C</i><sub>total</sub></span><span><i>C</i><sub>ref</sub></span></span></span></div>
+<p>Therefore, the complete optimization problem is</p><div class="math-display"><span class="math"><span class="operator-stack"><span>min</span><small><i>x</i></small></span> <i>J</i>(<i>x</i>)</span></div><h2 id="solution-methodology">17 Solution Methodology</h2>
 <p>The report’s decision vector, objective, and constraint set (Sections
 3, 4, 11–12) are implemented exactly as written, with sub-models
 supplied for the quantities the report specifies qualitatively but not
