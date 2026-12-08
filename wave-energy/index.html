@@ -205,6 +205,114 @@ h3{border-bottom:1px solid #e4eaed;padding-bottom:8px}
 .clean-list{margin:12px 0 18px;padding-left:1.35rem}
 .clean-list li{margin:8px 0;line-height:1.7}
 
+
+/* Compact professional technical-report layout */
+:root{
+  --reading: 980px;
+  --text-size: 16px;
+}
+body{
+  font-size:var(--text-size) !important;
+  line-height:1.65 !important;
+}
+body > h2,
+body > h3,
+body > p,
+body > ul,
+body > ol,
+body > figure,
+body > table,
+body > div:not(header):not(#title-block-header){
+  max-width:var(--reading) !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+h2{
+  font-size:1.72rem !important;
+  line-height:1.22 !important;
+  margin-top:46px !important;
+  margin-bottom:18px !important;
+  padding-bottom:10px !important;
+}
+h3{
+  font-size:1.28rem !important;
+  line-height:1.28 !important;
+  margin-top:34px !important;
+  margin-bottom:14px !important;
+  padding-bottom:7px !important;
+}
+p{
+  margin-top:9px !important;
+  margin-bottom:12px !important;
+  line-height:1.68 !important;
+}
+.clean-list,
+body > ul,
+body > ol{
+  box-sizing:border-box;
+  padding-left:1.5rem !important;
+  margin-top:8px !important;
+  margin-bottom:16px !important;
+}
+.clean-list li,
+body > ul > li,
+body > ol > li{
+  margin:5px 0 !important;
+  padding-left:.15rem;
+  line-height:1.62 !important;
+}
+.equation,
+.equation-wide{
+  box-sizing:border-box;
+  margin:12px auto 18px !important;
+  padding:5px 12px !important;
+  min-height:0 !important;
+}
+.equation .math,
+.equation-wide .math{
+  font-size:1.02rem !important;
+  line-height:1.45 !important;
+}
+table{
+  font-size:.92rem !important;
+  margin-top:14px !important;
+  margin-bottom:24px !important;
+}
+figure{
+  margin-top:20px !important;
+  margin-bottom:28px !important;
+}
+#contents{
+  margin-top:28px !important;
+  margin-bottom:38px !important;
+}
+@media(max-width:1040px){
+  body > h2,
+  body > h3,
+  body > p,
+  body > ul,
+  body > ol,
+  body > figure,
+  body > table,
+  body > div:not(header):not(#title-block-header){
+    width:auto !important;
+    max-width:none !important;
+    margin-left:24px !important;
+    margin-right:24px !important;
+  }
+}
+@media(max-width:600px){
+  body{font-size:15px !important}
+  h2{font-size:1.48rem !important;margin-top:38px !important}
+  h3{font-size:1.18rem !important;margin-top:28px !important}
+  .equation .math,.equation-wide .math{font-size:.95rem !important}
+  body > h2,body > h3,body > p,body > ul,body > ol,body > figure,body > table,
+  body > div:not(header):not(#title-block-header){
+    margin-left:16px !important;
+    margin-right:16px !important;
+  }
+}
+
 </style>
 <meta content="Sea-Wave Energy Converter Optimization — MAE 598 project report, Arizona State University, September 2026." name="description"/></head>
 <body>
@@ -930,3 +1038,4 @@ International Journal of Naval Architecture and Ocean Engineering,
 vol. 13, pp. 86–101, 2021.</p>
 </body>
 </html>
+
